@@ -1,0 +1,6 @@
+# reference images belong to their creators: keep them local only
+design-refs/
+# third-party skill, re-install from its GitHub repo
+.claude/skills/
+.claude/settings.local.json
+inbox/

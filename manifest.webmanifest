@@ -1,0 +1,12 @@
+{
+  "name": "my recipe book",
+  "short_name": "recipes",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#cdb48e",
+  "theme_color": "#cdb48e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

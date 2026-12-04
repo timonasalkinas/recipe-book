@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+<g filter="url(#sketch)">
+<path class="steam" d="M112,44 c-9,-8 9,-14 0,-22 c-8,-7 6,-12 0,-18" fill="none" stroke="#b49c80" stroke-width="3" stroke-linecap="round"/>
+<path class="steam" d="M160,44 c-9,-8 9,-14 0,-22 c-8,-7 6,-12 0,-18" fill="none" stroke="#b49c80" stroke-width="3" stroke-linecap="round"/>
+<path class="steam" d="M208,44 c-9,-8 9,-14 0,-22 c-8,-7 6,-12 0,-18" fill="none" stroke="#b49c80" stroke-width="3" stroke-linecap="round"/>
+<rect class="fill" x="20" y="50" width="280" height="176" rx="28" fill="#c9774a"/>
+<rect class="fill" x="33" y="61" width="254" height="154" rx="19" fill="#f1dfbf"/>
+<rect class="ink" pathLength="1000" x="20" y="50" width="280" height="176" rx="28" fill="none" stroke="#4a3223" stroke-width="3.2"/>
+<rect class="ink" pathLength="1000" x="33" y="61" width="254" height="154" rx="19" fill="none" stroke="#4a3223" stroke-width="2.2"/>
+<g transform="rotate(-2.5 86 102)">
+<ellipse class="fill" cx="86" cy="102" rx="32.2" ry="29.8" fill="#dfa868"/>
+<path class="ink" pathLength="1000" d="M85,102 a3.5,3.5 0 0 1 7.0,0 a7.0,7.0 0 0 1 -14.0,0 a10.5,10.5 0 0 1 21.0,0 a14.0,14.0 0 0 1 -28.0,0 a17.5,17.5 0 0 1 35.0,0 a21.0,21.0 0 0 1 -42.0,0 a24.5,24.5 0 0 1 49.0,0" fill="none" stroke="#9a5326" stroke-width="5" stroke-linecap="round"/>
+<ellipse class="ink" pathLength="1000" cx="86" cy="102" rx="32.2" ry="29.8" fill="none" stroke="#4a3223" stroke-width="2.6"/>
+<path class="late" d="M59,85.92983362481446 q7,-9 14,0 t14,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+<path class="late" d="M60,102.92983362481446 q7,9 13,0 t13,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+</g>
+<g transform="rotate(10.0 160 102)">
+<ellipse class="fill" cx="160" cy="102" rx="31.7" ry="30.7" fill="#dfa868"/>
+<path class="ink" pathLength="1000" d="M159,102 a3.5,3.5 0 0 1 7.0,0 a7.0,7.0 0 0 1 -14.0,0 a10.5,10.5 0 0 1 21.0,0 a14.0,14.0 0 0 1 -28.0,0 a17.5,17.5 0 0 1 35.0,0 a21.0,21.0 0 0 1 -42.0,0 a24.5,24.5 0 0 1 49.0,0" fill="none" stroke="#9a5326" stroke-width="5" stroke-linecap="round"/>
+<ellipse class="ink" pathLength="1000" cx="160" cy="102" rx="31.7" ry="30.7" fill="none" stroke="#4a3223" stroke-width="2.6"/>
+<path class="late" d="M133,89.80271410897485 q7,-9 14,0 t14,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+<path class="late" d="M134,106.80271410897485 q7,9 13,0 t13,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+</g>
+<g transform="rotate(0.9 234 102)">
+<ellipse class="fill" cx="234" cy="102" rx="33.8" ry="30.2" fill="#dfa868"/>
+<path class="ink" pathLength="1000" d="M233,102 a3.5,3.5 0 0 1 7.0,0 a7.0,7.0 0 0 1 -14.0,0 a10.5,10.5 0 0 1 21.0,0 a14.0,14.0 0 0 1 -28.0,0 a17.5,17.5 0 0 1 35.0,0 a21.0,21.0 0 0 1 -42.0,0 a24.5,24.5 0 0 1 49.0,0" fill="none" stroke="#9a5326" stroke-width="5" stroke-linecap="round"/>
+<ellipse class="ink" pathLength="1000" cx="234" cy="102" rx="33.8" ry="30.2" fill="none" stroke="#4a3223" stroke-width="2.6"/>
+<path class="late" d="M207,86.6600958606487 q7,-9 14,0 t14,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+<path class="late" d="M208,103.6600958606487 q7,9 13,0 t13,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+</g>
+<g transform="rotate(-6.9 86 172)">
+<ellipse class="fill" cx="86" cy="172" rx="32.0" ry="29.8" fill="#dfa868"/>
+<path class="ink" pathLength="1000" d="M85,172 a3.5,3.5 0 0 1 7.0,0 a7.0,7.0 0 0 1 -14.0,0 a10.5,10.5 0 0 1 21.0,0 a14.0,14.0 0 0 1 -28.0,0 a17.5,17.5 0 0 1 35.0,0 a21.0,21.0 0 0 1 -42.0,0 a24.5,24.5 0 0 1 49.0,0" fill="none" stroke="#9a5326" stroke-width="5" stroke-linecap="round"/>
+<ellipse class="ink" pathLength="1000" cx="86" cy="172" rx="32.0" ry="29.8" fill="none" stroke="#4a3223" stroke-width="2.6"/>
+<path class="late" d="M59,160.56485378856837 q7,-9 14,0 t14,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+<path class="late" d="M60,177.56485378856837 q7,9 13,0 t13,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+</g>
+<g transform="rotate(7.2 160 172)">
+<ellipse class="fill" cx="160" cy="172" rx="34.0" ry="31.9" fill="#dfa868"/>
+<path class="ink" pathLength="1000" d="M159,172 a3.5,3.5 0 0 1 7.0,0 a7.0,7.0 0 0 1 -14.0,0 a10.5,10.5 0 0 1 21.0,0 a14.0,14.0 0 0 1 -28.0,0 a17.5,17.5 0 0 1 35.0,0 a21.0,21.0 0 0 1 -42.0,0 a24.5,24.5 0 0 1 49.0,0" fill="none" stroke="#9a5326" stroke-width="5" stroke-linecap="round"/>
+<ellipse class="ink" pathLength="1000" cx="160" cy="172" rx="34.0" ry="31.9" fill="none" stroke="#4a3223" stroke-width="2.6"/>
+<path class="late" d="M133,156.16061370811545 q7,-9 14,0 t14,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+<path class="late" d="M134,173.16061370811545 q7,9 13,0 t13,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+</g>
+<g transform="rotate(5.6 234 172)">
+<ellipse class="fill" cx="234" cy="172" rx="32.4" ry="31.4" fill="#dfa868"/>
+<path class="ink" pathLength="1000" d="M233,172 a3.5,3.5 0 0 1 7.0,0 a7.0,7.0 0 0 1 -14.0,0 a10.5,10.5 0 0 1 21.0,0 a14.0,14.0 0 0 1 -28.0,0 a17.5,17.5 0 0 1 35.0,0 a21.0,21.0 0 0 1 -42.0,0 a24.5,24.5 0 0 1 49.0,0" fill="none" stroke="#9a5326" stroke-width="5" stroke-linecap="round"/>
+<ellipse class="ink" pathLength="1000" cx="234" cy="172" rx="32.4" ry="31.4" fill="none" stroke="#4a3223" stroke-width="2.6"/>
+<path class="late" d="M207,160.12789014794808 q7,-9 14,0 t14,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+<path class="late" d="M208,177.12789014794808 q7,9 13,0 t13,0 t14,0 t13,0" fill="none" stroke="#fffaf0" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+</g>
+<path class="ink" pathLength="1000" d="M20,112 c-14,2 -14,46 0,48" fill="none" stroke="#4a3223" stroke-width="3"/>
+<path class="ink" pathLength="1000" d="M300,112 c14,2 14,46 0,48" fill="none" stroke="#4a3223" stroke-width="3"/>
+</g></svg>

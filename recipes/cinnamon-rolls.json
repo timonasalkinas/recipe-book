@@ -1,0 +1,57 @@
+{
+  "slug": "cinnamon-rolls",
+  "title": "cinnamon rolls",
+  "tagline": "worth every minute of waiting",
+  "status": "try",
+  "source": { "type": "screenshot", "note": "a saved recipe card" },
+  "servings": 12,
+  "servingsLabel": "rolls",
+  "minutes": 165,
+  "fridgeDays": 4,
+  "paper": "lined",
+  "accent": "#c47a45",
+  "art": "art/cinnamon-rolls.svg",
+  "tags": ["baking", "sweet", "weekend"],
+  "ingredients": [
+    { "name": "dough", "items": [
+      { "qty": 405, "unit": "g", "item": "plain flour", "aisle": "baking" },
+      { "qty": 50, "unit": "g", "item": "sugar", "aisle": "baking" },
+      { "qty": 7, "unit": "g", "item": "instant yeast", "note": "1 packet", "aisle": "baking" },
+      { "qty": 3, "unit": "g", "item": "salt", "aisle": "spices" },
+      { "qty": 180, "unit": "ml", "item": "milk", "note": "warm", "aisle": "dairy & eggs" },
+      { "qty": 55, "unit": "g", "item": "butter", "note": "melted", "aisle": "dairy & eggs" },
+      { "qty": 1, "unit": "pc", "item": "egg", "note": "large", "aisle": "dairy & eggs" }
+    ]},
+    { "name": "filling", "items": [
+      { "qty": 100, "unit": "g", "item": "brown sugar", "aisle": "baking" },
+      { "qty": 15, "unit": "g", "item": "ground cinnamon", "note": "2 tbsp", "aisle": "spices" },
+      { "qty": 55, "unit": "g", "item": "butter", "note": "soft", "aisle": "dairy & eggs" }
+    ]},
+    { "name": "cream cheese glaze", "items": [
+      { "qty": 115, "unit": "g", "item": "cream cheese", "note": "soft", "aisle": "dairy & eggs" },
+      { "qty": 30, "unit": "g", "item": "butter", "note": "soft", "aisle": "dairy & eggs" },
+      { "qty": 120, "unit": "g", "item": "icing sugar", "aisle": "baking" },
+      { "qty": 2.5, "unit": "ml", "item": "vanilla extract", "aisle": "baking" },
+      { "qty": 40, "unit": "ml", "item": "milk", "aisle": "dairy & eggs" }
+    ]}
+  ],
+  "steps": [
+    { "text": "Whisk the flour, sugar, yeast and salt together in a big bowl." },
+    { "text": "In a second bowl, whisk the warm milk, melted butter and egg." },
+    { "text": "Pour the wet mix into the dry one and stir until a soft dough comes together." },
+    { "text": "Knead for 6–8 minutes, until it's smooth and just a little sticky.", "timer": 7 },
+    { "text": "Put the dough in a greased bowl, cover it and leave it somewhere warm for 1–1½ hours, until doubled.", "timer": 75 },
+    { "text": "Roll it out into a rectangle, about 40 × 30 cm." },
+    { "text": "Spread the soft butter all over, then mix the brown sugar and cinnamon and sprinkle it evenly on top." },
+    { "text": "Roll it up tightly from the long side and cut it into 12 equal rolls." },
+    { "text": "Set the rolls in a greased baking dish, cover and let them rise again for 30–45 minutes. Heat the oven to 175 °C.", "timer": 40 },
+    { "text": "Bake for 20–25 minutes, until golden.", "timer": 22 },
+    { "text": "While they cool for 10 minutes, beat the cream cheese, butter, icing sugar, vanilla and milk into a smooth glaze.", "timer": 10 },
+    { "text": "Spread the glaze over the warm rolls and eat them while they're soft." }
+  ],
+  "tips": [
+    "Let the dough fully double before you roll it.",
+    "Take the egg and butter out early: room temperature makes a softer dough.",
+    "Keep them covered so they don't dry out."
+  ]
+}
