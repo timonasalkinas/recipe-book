@@ -450,7 +450,6 @@ const bubble = (role, text) => `<p class="msg ${role}">${esc(text).replace(/\[\[
 function pantry() {
   const key = store.get('key');
   const inbox = store.get('inbox', []);
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   render(`<div class="sheet paper-grid pantry">
     ${tabs('pantry')}
     <header class="cover"><h1 class="script">what can I cook?</h1></header>
@@ -460,8 +459,7 @@ function pantry() {
     <div id="log" aria-live="polite">${store.get('chat', []).map(m => bubble(m.role, m.content)).join('')
       || '<p class="muted empty" style="padding:14px 0">Write what you have, then ask me: “what can I make tonight?”</p>'}</div>
     <form id="ask" class="askrow">
-      <textarea id="q" rows="1" placeholder="ask me…" aria-label="message"></textarea>
-      ${SR ? '<button type="button" class="btn" id="mic" aria-label="talk">🎙</button>' : ''}
+      <textarea id="q" rows="1" placeholder="type, or 🎤 to talk…" aria-label="message"></textarea>
       <button class="btn primary" aria-label="send">→</button>
     </form>
     <div class="addg"><button class="btn" id="newchat">new chat</button><button class="btn" id="forget">change key</button></div>
@@ -504,17 +502,6 @@ function pantry() {
     log.scrollTop = log.scrollHeight;
   });
   q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#ask').requestSubmit(); } });
-  $('#mic')?.addEventListener('click', () => {
-    const rec = new SR();
-    rec.lang = navigator.language;
-    $('#mic').classList.add('on');
-    rec.onresult = e => { q.value = (q.value + ' ' + e.results[0][0].transcript).trim(); };
-    rec.onend = () => $('#mic')?.classList.remove('on');
-    // iPhone web apps often refuse speech recognition: fall back to the keyboard's own dictation mic
-    const fallback = why => { $('#mic')?.classList.remove('on'); q.focus(); alert(`The mic didn't start (${why}). Tap the 🎤 on your keyboard to dictate instead.`); };
-    rec.onerror = e => e.error !== 'no-speech' && e.error !== 'aborted' && fallback(e.error);
-    try { rec.start(); } catch (err) { fallback(err.message); }
-  });
   app.onclick = e => {
     const c = e.target.closest('[data-copy]')?.dataset.copy;
     if (c) {

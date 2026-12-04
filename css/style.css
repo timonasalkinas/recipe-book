@@ -332,11 +332,9 @@ a.polaroid:active { rotate: 0deg; translate: 0 2px; }
 .msg a { color: inherit; font-weight: 700; text-decoration-color: #7aa35a; text-decoration-thickness: 3px; }
 .askrow { display: flex; gap: 6px; align-items: end; margin-bottom: 12px; }
 .askrow textarea { flex: 1; min-height: 46px; resize: none; }
-#mic.on { background: #f3d9d2; animation: wiggle .6s infinite; }
 .pantry .sticky form { display: flex; gap: 6px; margin-top: 8px; }
 .pantry .sticky p { margin: 6px 0 0; }
 .inbox { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 8px; }
 .inbox li { display: flex; align-items: center; gap: 6px; }
 .inbox .script { flex: 1; font-size: 1.4rem; }
 .macros ~ .title { padding-right: 54px; }
-#mic { font-size: 1.4rem; }
