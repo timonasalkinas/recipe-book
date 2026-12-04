@@ -19,6 +19,37 @@ const portionsOf = r => store.get('portions', {})[r.slug] ?? r.servings;
 const setPortions = (r, p) => { const all = store.get('portions', {}); all[r.slug] = p; store.set('portions', all); };
 
 let recipes = [];
+let kitchen = { equipment: [], cupboard: {} };
+
+// ---------- his cupboard (seasonings, sauces, stock cubes): name -> true while he has it ----------
+const AISLE_OF = { spices: 'spices', 'sauces & oils': 'pantry', 'stock cubes': 'pantry' };
+function cupboard() {
+  const c = store.get('cupboard', {});
+  for (const n of Object.values(kitchen.cupboard).flat()) c[n] ??= true;
+  return c;
+}
+const cupName = item => Object.keys(cupboard()).find(n => n.toLowerCase() === String(item).toLowerCase());
+const atHome = item => { const n = cupName(item); return !!n && cupboard()[n]; };
+function setHave(name, have) {
+  store.set('cupboard', { ...cupboard(), [name]: have });
+  if (!have) addToList([{ item: name, aisle: AISLE_OF[Object.keys(kitchen.cupboard).find(g => kitchen.cupboard[g].includes(name))] || 'pantry' }]);
+}
+
+// ---------- swaps he said yes/no to, per recipe: "section.item" -> true/false ----------
+const swapsOf = slug => store.get('swaps', {})[slug] || {};
+const setSwap = (slug, id, yes) => { const all = store.get('swaps', {}); all[slug] = { ...all[slug], [id]: yes }; store.set('swaps', all); };
+// the ingredients as he'll actually use them: accepted swaps applied, left-out ones dropped
+const itemsOf = r => {
+  const s = swapsOf(r.slug);
+  return r.ingredients.map((sec, a) => ({ ...sec, items: sec.items.map((i, b) => {
+    const id = `${a}.${b}`;
+    if (!i.swap || !s[id]) return i;
+    return i.swap.omit ? null : { ...i, qty: i.swap.qty, unit: i.swap.unit, item: i.swap.item, note: i.swap.note, weight: i.swap.weight, swap: undefined, swapped: true };
+  }).filter(Boolean) }));
+};
+// batch steps (one Foodi basket at a time) repeat when there are more portions
+const batches = (s, p) => s.batch ? Math.ceil(p / s.batch) : 1;
+const totalMin = (r, p) => r.minutes + r.steps.reduce((t, s) => t + (batches(s, p) - 1) * (s.timer || 0), 0);
 
 // ---------- formatting ----------
 const AISLES = ['produce', 'meat & fish', 'dairy & eggs', 'bakery', 'baking', 'spices', 'pantry', 'frozen', 'other'];
@@ -80,17 +111,52 @@ function home(tab) {
           <span class="tape"></span><div class="art" data-art="${r.slug}" data-still></div>
           <span class="script">${esc(r.title)}</span></a></li>`).join('')}</ul>`
       : `<p class="empty muted">${keepers ? 'Nothing here yet. Cook something from “to try” and keep it!' : 'No recipes yet. Send me a reel!'}</p>`}
+    ${keepers ? '' : `<section class="sendreels"><h2 class="label">send reels</h2>
+      ${store.get('gh') ? `<form id="reels"><textarea id="links" rows="2" placeholder="paste Instagram links, as many as you like" aria-label="reel links"></textarea>
+        <button class="btn primary">send</button></form><ul class="reelstatus" id="reelstatus"></ul>` : ghSetup}</section>`}
   </div>`);
+  if (keepers) return;
+  onGhSetup(() => home(tab));
+  if (store.get('gh')) reelStatus();
+  $('#reels')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const links = [...new Set($('#links').value.match(/https:\/\/(www\.)?instagram\.com\/(reel|reels|p)\/[\w-]+/g) || [])];
+    if (!links.length) return alert('No Instagram links in there.');
+    try {
+      for (const url of links) await gh(REPO, { title: `reel: ${url}`, body: url });
+      $('#links').value = '';
+      stamp(`${links.length} sent!`);
+      reelStatus();
+    } catch (err) { alert(err.message); }
+  });
 }
+
+// what the laptop did with the last few things sent (issue titles: "reel: …" while waiting, "reel ✓ …" / "reel ✗ …" when done)
+async function reelStatus() {
+  const box = $('#reelstatus');
+  try {
+    const since = new Date(Date.now() - 3 * 864e5).toISOString();
+    const issues = (await gh(`${REPO}?state=all&creator=timonasalkinas&since=${since}&per_page=20`)).filter(i => /^(reel|recipe)\b/.test(i.title));
+    if (!box.isConnected) return;
+    box.innerHTML = issues.map(i => `<li class="${i.state === 'open' ? 'cooking' : /✗/.test(i.title) ? 'failed' : 'added'}">${
+      i.state === 'open' ? `cooking… <span class="muted">${esc(i.title.replace(/^\w+: (https:\/\/(www\.)?)?/, ''))}</span>` : esc(i.title.replace(/^\w+ /, ''))}</li>`).join('');
+  } catch (err) { if (box.isConnected) box.innerHTML = `<li class="failed">${esc(err.message)}</li>`; }
+}
+
+const weightOf = (i, f) => i.weight ? ` <span class="muted">(≈${amount(i.weight * f, 'g')})</span>` : '';
 
 function ingredientsHTML(r, p) {
   const f = p / r.servings;
-  return r.ingredients.map(sec => `
+  const s = swapsOf(r.slug);
+  const asks = r.ingredients.flatMap((sec, a) => sec.items.map((i, b) => [`${a}.${b}`, i.swap]).filter(([, w]) => w));
+  return itemsOf(r).map(sec => `
     ${sec.name ? `<h2 class="label">${esc(sec.name)}</h2>` : ''}
     <ul class="ings">${sec.items.map(i => {
       const q = i.qty == null ? null : i.qty * f;
-      return `<li><span class="q">${amount(q, i.unit)}</span> ${esc(plural(i.item, q, i.unit))}${i.note ? ` <i>(${esc(i.note)})</i>` : ''}</li>`;
-    }).join('')}</ul>`).join('');
+      return `<li class="${i.swapped ? 'swapped' : ''}"><span class="q">${amount(q, i.unit)}</span> ${esc(plural(i.item, q, i.unit))}${weightOf(i, f)}${i.note ? ` <i>(${esc(i.note)})</i>` : ''}</li>`;
+    }).join('')}</ul>`).join('')
+    + (asks.length ? `<aside class="sticky swaps"><span class="tape"></span><b>swaps?</b><ul>${asks.map(([id, w]) => `<li>${esc(w.ask)}
+        <span class="yn"><button data-sw="${id}" data-v="1" class="${s[id] === true ? 'on' : ''}">yes</button><button data-sw="${id}" data-v="0" class="${s[id] === false ? 'on' : ''}">no</button></span></li>`).join('')}</ul></aside>` : '');
 }
 
 const MACROS = [['kcal', 'calories', ''], ['protein', 'protein', ' g'], ['fiber', 'fiber', ' g'], ['carbs', 'carbs', ' g'], ['fat', 'fat', ' g']];
@@ -122,6 +188,9 @@ function pageDots(pages, dots) {
   return set;
 }
 
+const batchNote = (s, p) => batches(s, p) > 1 ? ` <i class="batch">${batches(s, p)} batches of ${fmtMin(s.timer)}</i>` : '';
+const stepsHTML = (r, p) => r.steps.map(s => `<li>${esc(s.text)}${batchNote(s, p)}</li>`).join('');
+
 function recipe(r) {
   const keeper = statusOf(r) === 'keeper';
   let p = portionsOf(r);
@@ -136,14 +205,14 @@ function recipe(r) {
         <figure class="polaroid big" style="margin-inline:6px"><span class="tape"></span><div class="art" data-art="${r.slug}" role="img" aria-label="drawing of ${esc(r.title)}"></div></figure>
         <div class="meta">
           <span class="portions"><button data-d="-1" aria-label="fewer">−</button><b id="pn">${p}</b> ${esc(r.servingsLabel || 'servings')}<button data-d="1" aria-label="more">+</button></span>
-          ${r.minutes ? `<span>${icon('clock')} ${fmtMin(r.minutes)}</span>` : ''}
+          ${r.minutes ? `<span>${icon('clock')} <b id="mins">${fmtMin(totalMin(r, p))}</b></span>` : ''}
           ${r.fridgeDays ? `<span>${icon('fridge')} fridge ${r.fridgeDays} days</span>` : ''}
         </div>
         <div id="ings">${ingredientsHTML(r, p)}</div>
       </article>
       <article class="sheet page paper-${r.paper}">
         <h2 class="label">method</h2>
-        <ol class="steps">${r.steps.map(s => `<li>${esc(s.text)}</li>`).join('')}</ol>
+        <ol class="steps" id="steps">${stepsHTML(r, p)}</ol>
         ${r.tips?.length ? `<aside class="sticky"><span class="tape"></span><b>tips</b><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
         ${sourceHTML(r)}
         ${keeper ? `<div class="rating" aria-label="rating">${[1, 2, 3, 4, 5].map(n => `<button data-rate="${n}" class="${(mine(r.slug).rating || 0) >= n ? 'on' : ''}" aria-label="${n} hearts">${icon('heart')}</button>`).join('')}</div>` : ''}
@@ -165,14 +234,17 @@ function recipe(r) {
     setPortions(r, p);
     $('#pn').textContent = p;
     $('#ings').innerHTML = ingredientsHTML(r, p);
+    $('#steps').innerHTML = stepsHTML(r, p);
+    if (r.minutes) $('#mins').textContent = fmtMin(totalMin(r, p));
     if (r.macros) $('#mac').innerHTML = macrosHTML(r, p);
   });
-  $('#addg').onclick = () => {
-    const g = store.get('groceries', {});
-    g[r.slug] = p;
-    store.set('groceries', g);
-    stamp('on the list!');
-  };
+  $('#ings').addEventListener('click', e => {
+    const b = e.target.closest('[data-sw]');
+    if (!b) return;
+    setSwap(r.slug, b.dataset.sw, b.dataset.v === '1');
+    $('#ings').innerHTML = ingredientsHTML(r, p);
+  });
+  $('#addg').onclick = () => { addRecipe(r, p); stamp('on the list!'); };
   $('#keep').onclick = () => {
     const next = keeper ? 'try' : 'keeper';
     setMine(r.slug, { status: next });
@@ -205,7 +277,7 @@ document.addEventListener('visibilitychange', () => { if (wake && document.visib
 function cook(r) {
   const p = portionsOf(r), f = p / r.servings;
   const keeper = statusOf(r) === 'keeper';
-  const all = r.ingredients.flatMap(s => s.items.map(i => ({ ...i, sec: s.name })));
+  const all = itemsOf(r).flatMap(s => s.items);
   render(`<div class="cook recipe" style="--accent:${r.accent}">
     <div class="pages">
       <article class="sheet page paper-${r.paper}">
@@ -213,12 +285,12 @@ function cook(r) {
         <h1 class="script title" style="font-size:2.6rem">${esc(r.title)}</h1>
         <ul class="ready" style="padding:0">${all.map(i => {
           const q = i.qty == null ? null : i.qty * f;
-          return `<li><button class="check"><span class="box"></span><span class="txt"><b>${amount(q, i.unit)}</b> ${esc(plural(i.item, q, i.unit))}${i.note ? ` <i class="muted">(${esc(i.note)})</i>` : ''}</span></button></li>`;
+          return `<li><button class="check"><span class="box"></span><span class="txt"><b>${amount(q, i.unit)}</b> ${esc(plural(i.item, q, i.unit))}${weightOf(i, f)}${i.note ? ` <i class="muted">(${esc(i.note)})</i>` : ''}</span></button></li>`;
         }).join('')}</ul>
       </article>
       ${r.steps.map((s, k) => `<article class="sheet page paper-${r.paper}">
         <p class="stepno">step ${k + 1} of ${r.steps.length}</p>
-        <p class="big">${esc(s.text)}</p>
+        <p class="big">${esc(s.text)}${batchNote(s, p)}</p>
         ${s.timer ? `<button class="btn" data-timer="${s.timer}" data-label="step ${k + 1}">${icon('clock')} start ${fmtMin(s.timer)} timer</button>` : ''}
       </article>`).join('')}
       <article class="sheet page paper-${r.paper} enjoy">
@@ -289,66 +361,95 @@ $('#timers').addEventListener('click', e => {
   tick();
 });
 
-// ---------- groceries ----------
-function groceries() {
-  const list = store.get('groceries', {});
-  const ticked = store.get('ticked', {});
-  const extras = store.get('extras', []); // single items the pantry chat put on the list
-  const merged = new Map();
-  const add = (i, f) => {
-    if (i.shop === false) return; // e.g. water
-    const key = `${i.item.toLowerCase()}|${i.unit || ''}`;
-    const m = merged.get(key) || { key, item: i.item, unit: i.unit, qty: null, aisle: AISLES.includes(i.aisle) ? i.aisle : 'other' };
-    if (i.qty != null) m.qty = (m.qty || 0) + i.qty * f;
-    merged.set(key, m);
-  };
-  for (const [slug, p] of Object.entries(list)) {
-    const r = recipes.find(x => x.slug === slug);
-    if (r) for (const sec of r.ingredients) for (const i of sec.items) add(i, p / r.servings);
+// ---------- groceries: a list that stays until he removes a line or clears what he bought ----------
+// rb.list: [{ key, item, qty, unit, aisle, done }]; rb.athome: cupboard things recipes needed that he already has
+const keyOf = i => `${i.item.toLowerCase()}|${i.unit || ''}`;
+function addToList(things) {
+  const list = store.get('list', []);
+  for (const i of things) {
+    const key = keyOf(i);
+    let m = list.find(x => x.key === key && !x.done);
+    if (!m) list.push(m = { key, item: i.item, unit: i.unit, qty: null, aisle: AISLES.includes(i.aisle) ? i.aisle : 'other' });
+    if (i.qty != null) m.qty = (m.qty || 0) + i.qty;
   }
-  extras.forEach(i => add(i, 1));
-  const items = [...merged.values()];
-  const left = items.filter(i => !ticked[i.key]).length;
-  const chosen = Object.entries(list).map(([s, p]) => [recipes.find(x => x.slug === s), p]).filter(([r]) => r);
+  store.set('list', list);
+}
+function addRecipe(r, p) {
+  const f = p / r.servings, home = new Set(store.get('athome', []));
+  const buy = [];
+  for (const i of itemsOf(r).flatMap(s => s.items)) {
+    if (i.shop === false) continue; // e.g. water
+    if (atHome(i.item)) home.add(cupName(i.item));
+    else buy.push({ ...i, qty: i.qty == null ? null : i.qty * f });
+  }
+  addToList(buy);
+  store.set('athome', [...home]);
+}
+
+function groceries() {
+  const list = store.get('list', []);
+  const home = store.get('athome', []).filter(n => cupboard()[n]);
+  const left = list.filter(i => !i.done).length;
+  const line = i => `<li><button class="check ${i.done ? 'done' : ''}" data-k="${esc(i.key)}">
+      <span class="box"></span><span class="txt">${esc(plural(i.item, i.qty, i.unit))}</span><span class="amt">${amount(i.qty, i.unit)}</span>
+      <svg class="strike" viewBox="0 0 100 12" preserveAspectRatio="none"><path pathLength="1" d="M1 7c15-4 30 3 48-1s33-3 50 1"/></svg></button>
+      <button class="rm" data-rm="${esc(i.key)}" aria-label="remove ${esc(i.item)}">✕</button></li>`;
 
   render(`<div class="sheet paper-kraft">
     ${tabs('groceries')}
-    ${items.length ? `
     <div class="receipt">
       <span class="tape"></span>
       <h1>GROCERY LIST</h1>
       <p class="date">${new Date().toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</p>
       <hr>
-      ${AISLES.map(a => {
-        const here = items.filter(i => i.aisle === a);
-        return here.length ? `<h3>${a}</h3><ul>${here.map(i => `<li><button class="check ${ticked[i.key] ? 'done' : ''}" data-k="${esc(i.key)}">
-            <span class="box"></span><span class="txt">${esc(plural(i.item, i.qty, i.unit))}</span><span class="amt">${amount(i.qty, i.unit)}</span>
-            <svg class="strike" viewBox="0 0 100 12" preserveAspectRatio="none"><path pathLength="1" d="M1 7c15-4 30 3 48-1s33-3 50 1"/></svg></button></li>`).join('')}</ul>` : '';
-      }).join('')}
+      ${list.length ? AISLES.map(a => {
+        const here = list.filter(i => i.aisle === a);
+        return here.length ? `<h3>${a}</h3><ul>${here.map(line).join('')}</ul>` : '';
+      }).join('') : '<p class="ty">NOTHING YET. ADD A RECIPE OR TYPE BELOW.</p>'}
+      <form id="addone" class="addone"><input id="one" placeholder="+ add something" aria-label="add something to the list" autocomplete="off"></form>
       <hr>
-      <p class="ty">${items.length} ITEMS · <span id="left">${left}</span> TO GET</p>
+      <p class="ty">${list.length} ITEMS · <span id="left">${left}</span> TO GET</p>
       <p class="ty">THANK YOU! :)</p>
     </div>
-    <div class="onlist">${chosen.map(([r, p]) => `<span class="chip">${esc(r.title)} · ${p}<button data-rm="${r.slug}" aria-label="remove ${esc(r.title)}">✕</button></span>`).join('')}
-      ${extras.length ? `<span class="chip">from the pantry chat · ${extras.length}<button data-rm="extras" aria-label="remove the pantry chat items">✕</button></span>` : ''}</div>
-    <div class="addg"><button class="btn" id="clearall">start a new list</button></div>`
-    : `<p class="empty">The list is empty. Open a recipe and tap <b>+ groceries</b>.</p>`}
+    ${home.length ? `<details class="athome"><summary>already at home (${home.length})</summary>
+      <p class="muted">Recipes on your list use these. Ran out of one? Tap it.</p>
+      <div class="onlist">${home.map(n => `<button class="chip" data-out="${esc(n)}">${esc(n)}</button>`).join('')}</div></details>` : ''}
+    <div class="addg">
+      ${list.some(i => i.done) ? '<button class="btn" id="clearbought">clear bought</button>' : ''}
+      ${list.length ? '<button class="btn" id="clearall">start a new list</button>' : ''}
+    </div>
   </div>`);
 
+  $('#addone').addEventListener('submit', e => {
+    e.preventDefault();
+    const item = $('#one').value.trim();
+    if (!item) return;
+    const n = cupName(item);
+    if (n) setHave(n, false); else addToList([{ item }]);
+    groceries();
+    $('#one').focus();
+  });
   app.onclick = e => {
     const c = e.target.closest('.check[data-k]');
+    const save = l => { store.set('list', l); groceries(); };
     if (c) {
-      c.classList.toggle('done');
-      const t = store.get('ticked', {});
-      c.classList.contains('done') ? t[c.dataset.k] = 1 : delete t[c.dataset.k];
-      store.set('ticked', t);
-      $('#left').textContent = $$('.receipt .check:not(.done)').length;
+      const l = store.get('list', []), i = l.find(x => x.key === c.dataset.k);
+      i.done = !i.done;
+      c.classList.toggle('done', i.done);
+      store.set('list', l);
+      $('#left').textContent = l.filter(x => !x.done).length;
       return;
     }
     const rm = e.target.closest('[data-rm]')?.dataset.rm;
-    if (rm === 'extras') { store.set('extras', []); return groceries(); }
-    if (rm) { const g = store.get('groceries', {}); delete g[rm]; store.set('groceries', g); return groceries(); }
-    if (e.target.closest('#clearall') && confirm('Clear the whole list?')) { store.set('groceries', {}); store.set('extras', []); store.set('ticked', {}); groceries(); }
+    if (rm) return save(store.get('list', []).filter(x => x.key !== rm));
+    const out = e.target.closest('[data-out]')?.dataset.out;
+    if (out) { setHave(out, false); stamp('on the list!'); return groceries(); }
+    if (e.target.closest('#clearbought')) {
+      const l = store.get('list', []);
+      for (const i of l) if (i.done && cupName(i.item)) store.set('cupboard', { ...cupboard(), [cupName(i.item)]: true }); // bought it: back in the cupboard
+      return save(l.filter(i => !i.done));
+    }
+    if (e.target.closest('#clearall') && confirm('Clear the whole list?')) { store.set('athome', []); save([]); }
   };
 }
 
@@ -360,7 +461,9 @@ How to help:
 1. First, the recipes from his book he can make (or nearly make) with what he has. Write a book recipe as [[slug]] so it becomes a link, and say what's missing, if anything.
 2. Then 2-3 new ideas of your own, simple and cheap.
 3. Before you write out a full recipe, ask about the one or two key ingredients you're not sure he has ("do you have X?"). If he doesn't: suggest a swap, another recipe, or offer to put it on his grocery list. Only call add_to_groceries once he says yes.
-A full recipe: metric units (g, ml), a short ingredient list, numbered steps, and a last line estimating per portion: kcal, protein, fiber, carbs, fat.
+His kitchen has NO OVEN. He has a stovetop, a microwave, a Ninja Foodi 7-in-1 (air fryer, bake/roast, pressure cooker) and a Vitamix blender. Any dish is fine as long as it works with those: turn oven steps into Foodi bake/air fry ones (about 15-20 °C lower and a bit shorter than the oven, one basket at a time) or stovetop ones.
+His cupboard (seasonings, sauces, stock cubes he always has) is in the context block: count those as available and never put them on the grocery list unless he says he ran out. If a recipe needs something he doesn't have but his cupboard has a close swap, ask him first ("no rice vinegar, ok to swap in a squeeze of lime?") and adjust the amount when you swap.
+A full recipe: metric units (g, ml), with an estimated weight next to things you'd weigh (≈120 g chicken thigh, ≈150 g onion, can sizes) but not eggs, a short ingredient list, numbered steps, and a last line estimating per portion: kcal, protein, fiber, carbs, fat.
 When he likes a recipe of yours and wants to keep it, call save_recipe with the whole recipe.
 His messages are often dictated by voice: the transcription can have wrong or missing words. Work out what he most likely meant; if it is truly unclear, ask one short question.
 Write like a mate texting: short, plain text, contractions. "- " lists and numbered steps are fine; no markdown headings, bold or tables. Reply in the language he used (English, French or Lithuanian).`;
@@ -389,9 +492,9 @@ function runTool(name, input) {
   if (name === 'add_to_groceries') {
     const done = [];
     const r = recipes.find(x => x.slug === input.recipe_slug);
-    if (r) { const g = store.get('groceries', {}); g[r.slug] = input.portions || r.servings; store.set('groceries', g); done.push(r.title); }
+    if (r) { addRecipe(r, input.portions || r.servings); done.push(r.title); }
     const items = (input.items || []).filter(i => i?.item).map(i => ({ item: String(i.item), qty: +i.qty || null, unit: i.unit, aisle: i.aisle }));
-    if (items.length) { store.set('extras', [...store.get('extras', []), ...items]); done.push(...items.map(i => i.item)); }
+    if (items.length) { addToList(items); done.push(...items.map(i => i.item)); }
     return done.length ? `Added: ${done.join(', ')}` : 'Error: nothing to add (unknown recipe slug?)';
   }
   if (name === 'save_recipe') {
@@ -421,7 +524,9 @@ async function pantryChat(text) {
   const key = store.get('key');
   const book = recipes.map(r => `${r.slug} | ${r.title} | ${r.ingredients.flatMap(s => s.items.filter(i => i.shop !== false).map(i => i.item)).join(', ')}`).join('\n');
   const history = store.get('chat', []);
-  const messages = [...history, { role: 'user', content: `<pantry>\n${store.get('pantry', '') || '(not written yet)'}\n</pantry>\n\n${text}` }];
+  const have = Object.entries(cupboard()).filter(([, v]) => v).map(([n]) => n).join(', ');
+  const out = Object.entries(cupboard()).filter(([, v]) => !v).map(([n]) => n).join(', ') || 'nothing';
+  const messages = [...history, { role: 'user', content: `<pantry>\nFresh things he wrote down: ${store.get('pantry', '') || '(not written yet)'}\nCupboard: ${have}\nRan out of: ${out}\n</pantry>\n\n${text}` }];
   for (let round = 0; round < 6; round++) {
     const res = await callClaude(key, messages, book);
     messages.push({ role: 'assistant', content: res.content });
@@ -441,6 +546,40 @@ async function pantryChat(text) {
   return 'Done, that took a few steps. Check your grocery list.';
 }
 
+function cupboardHTML() {
+  const c = cupboard();
+  const groups = { ...kitchen.cupboard, mine: Object.keys(c).filter(n => !Object.values(kitchen.cupboard).flat().includes(n)) };
+  return `<details class="cupboard"><summary class="label" style="--accent:#d9a441">my cupboard</summary>
+    <p class="muted">Tap what you ran out of: it goes on the grocery list.</p>
+    ${Object.entries(groups).filter(([, l]) => l.length).map(([g, l]) => `<h3>${esc(g)}</h3>
+      <div class="onlist">${l.map(n => `<button class="chip ${c[n] ? '' : 'out'}" data-have="${esc(n)}">${esc(n)}</button>`).join('')}</div>`).join('')}
+    <form id="addcup"><input id="cup" placeholder="+ something new in the cupboard" autocomplete="off" aria-label="add to cupboard"></form>
+  </details>`;
+}
+
+// ---------- GitHub: the phone hands reels and chat recipes to the laptop as issues on the repo ----------
+const REPO = 'https://api.github.com/repos/timonasalkinas/recipe-book/issues';
+async function gh(url, body) {
+  const res = await fetch(url, {
+    method: body ? 'POST' : 'GET',
+    headers: { Authorization: `Bearer ${store.get('gh')}`, Accept: 'application/vnd.github+json', ...(body && { 'content-type': 'application/json' }) },
+    body: body && JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? 'GitHub refused the key. Check it and paste it again.' : `GitHub said ${res.status}`);
+  return res.json();
+}
+const ghSetup = `<form id="setgh" class="setgh"><p>To send things to your laptop, paste your GitHub key once (it stays on this phone).</p>
+  <input id="ghk" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub key"><button class="btn primary">save</button></form>`;
+function onGhSetup(after) {
+  $('#setgh')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const k = $('#ghk').value.trim();
+    if (!/^(github_pat_|ghp_)/.test(k)) return alert('That doesn\'t look like a GitHub key (it starts with github_pat_).');
+    store.set('gh', k);
+    after();
+  });
+}
+
 // reply text -> safe HTML, [[slug]] -> link to that recipe
 const bubble = (role, text) => `<p class="msg ${role}">${esc(text).replace(/\[\[([\w-]+)\]\]/g, (m, s) => {
   const r = recipes.find(x => x.slug === s);
@@ -453,6 +592,7 @@ function pantry() {
   render(`<div class="sheet paper-grid pantry">
     ${tabs('pantry')}
     <header class="cover"><h1 class="script">what can I cook?</h1></header>
+    ${cupboardHTML()}
     ${key ? `
     <h2 class="label" style="--accent:#7aa35a">in my kitchen</h2>
     <textarea id="have" rows="3" placeholder="eggs, half an onion, rice, spinach…">${esc(store.get('pantry', ''))}</textarea>
@@ -465,8 +605,8 @@ function pantry() {
     <div class="addg"><button class="btn" id="newchat">new chat</button><button class="btn" id="forget">change key</button></div>
     ${inbox.length ? `<h2 class="label" style="--accent:#e0a3b0">new from chat</h2>
       <ul class="inbox">${inbox.map((s, k) => `<li><span class="script">${esc(s.title)}</span>
-        <button class="btn" data-copy="${k}">copy for Claude</button><button class="btn" data-drop="${k}" aria-label="remove ${esc(s.title)}">✕</button></li>`).join('')}</ul>
-      <p class="muted">Paste it to me in Claude Code and I'll turn it into a full page with a drawing.</p>` : ''}`
+        ${s.sent ? '<span class="muted">sent ✓</span>' : `<button class="btn" data-send="${k}">add to book</button>`}<button class="btn" data-drop="${k}" aria-label="remove ${esc(s.title)}">✕</button></li>`).join('')}</ul>
+      ${store.get('gh') ? '<p class="muted">Your laptop turns it into a full page with a drawing; it shows up in “to try”.</p>' : ghSetup}` : ''}`
     : `<aside class="sticky"><span class="tape"></span><b>one-time setup</b>
       <p>The pantry chat uses your Anthropic API key (the same kind as Tempo's). It stays on this phone only.</p>
       <form id="setkey"><input id="k" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="API key"><button class="btn primary">save</button></form>
@@ -479,6 +619,22 @@ function pantry() {
     if (!k.startsWith('sk-ant-')) return alert('That doesn\'t look like an Anthropic key (it starts with sk-ant-).');
     store.set('key', k);
     pantry();
+  });
+  onGhSetup(pantry);
+  $('.cupboard').open = !!store.get('cupOpen');
+  $('.cupboard').addEventListener('toggle', e => store.set('cupOpen', e.target.open));
+  $('.cupboard').addEventListener('click', e => {
+    const n = e.target.closest('[data-have]')?.dataset.have;
+    if (!n) return;
+    const have = !cupboard()[n];
+    setHave(n, have); // running out puts it on the grocery list
+    e.target.closest('[data-have]').classList.toggle('out', !have);
+    if (!have) stamp('on the list!');
+  });
+  $('#addcup').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#cup').value.trim();
+    if (n && !cupName(n)) { store.set('cupboard', { ...cupboard(), [n]: true }); pantry(); }
   });
   if (!key) return;
 
@@ -503,10 +659,13 @@ function pantry() {
   });
   q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#ask').requestSubmit(); } });
   app.onclick = e => {
-    const c = e.target.closest('[data-copy]')?.dataset.copy;
+    const c = e.target.closest('[data-send]')?.dataset.send;
     if (c) {
+      if (!store.get('gh')) return alert('Paste your GitHub key below first.');
       const s = inbox[c];
-      navigator.clipboard.writeText(`Add this recipe from my pantry chat to the book:\n\n${s.title}\n\n${s.recipe}`).then(() => stamp('copied!'));
+      gh(REPO, { title: `recipe: ${s.title}`, body: s.recipe })
+        .then(() => { s.sent = true; store.set('inbox', inbox); stamp('sent!'); pantry(); })
+        .catch(err => alert(err.message));
     }
     const d = e.target.closest('[data-drop]')?.dataset.drop;
     if (d && confirm(`Remove “${inbox[d].title}”?`)) { inbox.splice(d, 1); store.set('inbox', inbox); pantry(); }
@@ -531,5 +690,13 @@ function route() {
 addEventListener('hashchange', route);
 const slugs = await fetch('recipes/index.json').then(r => r.json());
 recipes = await Promise.all(slugs.map(s => fetch(`recipes/${s}.json`).then(r => r.json())));
+kitchen = await fetch('kitchen.json').then(r => r.json()).catch(() => kitchen);
+// the old grocery list was worked out from recipes; carry what's on the phone over to the new list once
+const old = store.get('groceries');
+if (old) {
+  for (const [s, p] of Object.entries(old)) { const r = recipes.find(x => x.slug === s); if (r) addRecipe(r, p); }
+  addToList(store.get('extras', []));
+  ['groceries', 'extras', 'ticked'].forEach(k => localStorage.removeItem('rb.' + k));
+}
 route();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

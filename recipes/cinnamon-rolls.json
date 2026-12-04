@@ -25,7 +25,7 @@
     ]},
     { "name": "filling", "items": [
       { "qty": 100, "unit": "g", "item": "brown sugar", "aisle": "baking" },
-      { "qty": 15, "unit": "g", "item": "ground cinnamon", "note": "2 tbsp", "aisle": "spices" },
+      { "qty": 15, "unit": "g", "item": "cinnamon", "note": "2 tbsp", "aisle": "spices" },
       { "qty": 55, "unit": "g", "item": "butter", "note": "soft", "aisle": "dairy & eggs" }
     ]},
     { "name": "cream cheese glaze", "items": [
@@ -45,14 +45,15 @@
     { "text": "Roll it out into a rectangle, about 40 × 30 cm." },
     { "text": "Spread the soft butter all over, then mix the brown sugar and cinnamon and sprinkle it evenly on top." },
     { "text": "Roll it up tightly from the long side and cut it into 12 equal rolls." },
-    { "text": "Set the rolls in a greased baking dish, cover and let them rise again for 30–45 minutes. Heat the oven to 175 °C.", "timer": 40 },
-    { "text": "Bake for 20–25 minutes, until golden.", "timer": 22 },
+    { "text": "Set 6 rolls in a greased tin that fits your Foodi basket (or on a sheet of baking paper), cover and let them rise again for 30–45 minutes. Put any other rolls on a second tray in the fridge so they don't over-rise.", "timer": 40 },
+    { "text": "Bake in the Foodi on Bake/Roast at 160 °C for 15–18 minutes, until golden. If the tops brown too fast, lay a piece of foil over them. Then bake the next tray the same way.", "timer": 16, "batch": 6 },
     { "text": "While they cool for 10 minutes, beat the cream cheese, butter, icing sugar, vanilla and milk into a smooth glaze.", "timer": 10 },
     { "text": "Spread the glaze over the warm rolls and eat them while they're soft." }
   ],
   "tips": [
     "Let the dough fully double before you roll it.",
     "Take the egg and butter out early: room temperature makes a softer dough.",
-    "Keep them covered so they don't dry out."
+    "Keep them covered so they don't dry out.",
+    "The original bakes all 12 in an oven at 175 °C for 20–25 min; the Foodi runs hotter, so it's lower and shorter."
   ]
 }

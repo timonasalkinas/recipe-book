@@ -1,0 +1,9 @@
+{
+  "equipment": ["stovetop", "microwave", "Ninja Foodi 7-in-1 (air fryer, bake/roast, pressure cooker)", "Vitamix blender", "fridge"],
+  "noOven": true,
+  "cupboard": {
+    "spices": ["salt", "pepper", "turmeric", "cumin", "garlic powder", "cinnamon", "Mexican seasoning", "paprika", "cayenne", "oregano", "herbes de Provence", "dill", "onion powder", "curry powder"],
+    "sauces & oils": ["olive oil", "sesame oil", "soy sauce", "fish sauce", "oyster sauce", "hoisin sauce", "Worcestershire sauce", "sriracha", "satay sauce", "chilli crisp oil", "ketchup", "mirin", "honey", "balsamic cream", "red miso paste"],
+    "stock cubes": ["beef stock cube", "chicken stock cube", "veggie stock cube"]
+  }
+}

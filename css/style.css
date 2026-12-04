@@ -338,3 +338,38 @@ a.polaroid:active { rotate: 0deg; translate: 0 2px; }
 .inbox li { display: flex; align-items: center; gap: 6px; }
 .inbox .script { flex: 1; font-size: 1.4rem; }
 .macros ~ .title { padding-right: 54px; }
+
+/* ---------- swaps, batches, cupboard, sending reels ---------- */
+.swaps { margin-top: 18px; }
+.swaps li { margin: 6px 0; }
+.yn { display: inline-flex; gap: 4px; margin-left: 4px; }
+.yn button { font: 700 1.05rem var(--script); padding: 1px 10px; background: #fffaf0; border: 2px solid var(--ink); border-radius: var(--sketchy); }
+.yn button.on { background: var(--ink); color: #fff2a6; }
+.ings li.swapped::after { content: " ↺"; color: var(--accent); font-weight: 700; }
+.batch { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.receipt .rm { border: 0; background: none; font-size: 1rem; padding: 0 2px 0 8px; color: var(--ink-soft); }
+.receipt li { display: flex; align-items: center; }
+.receipt li .check { flex: 1; }
+.addone input { width: 100%; box-sizing: border-box; margin-top: 10px; padding: 6px 4px; font: 1rem var(--type); background: transparent; border: 0; border-bottom: 2px dashed rgba(58, 44, 36, .45); color: var(--ink); }
+.athome { margin: 0 10px 14px; }
+.athome summary, .cupboard summary { cursor: pointer; }
+.athome summary { font: 700 1.3rem var(--script); }
+.chip.out { text-decoration: line-through; opacity: .55; }
+.cupboard { margin-bottom: 8px; }
+.cupboard summary.label::after { content: " ▾"; }
+.cupboard h3 { margin: 10px 0 4px; font: 700 1.2rem var(--script); }
+.cupboard .onlist { justify-content: flex-start; }
+.cupboard .chip, .athome .chip { font: inherit; padding: 2px 10px; cursor: pointer; }
+.cupboard input, .sendreels textarea, .setgh input {
+  width: 100%; box-sizing: border-box; margin-top: 8px; font: 1.05rem var(--hand); color: var(--ink); padding: 8px 10px;
+  background: #fffaf0; border: 2px solid var(--ink); border-radius: var(--sketchy);
+}
+.sendreels { margin-top: 24px; }
+.sendreels form, .setgh { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; }
+.sendreels textarea { flex: 1; margin: 0; }
+.setgh p { margin: 0; flex-basis: 100%; }
+.setgh input { flex: 1; margin: 0; }
+.reelstatus { list-style: none; padding: 0; margin: 10px 0 0; }
+.reelstatus li { padding: 2px 0; overflow-wrap: anywhere; }
+.reelstatus .cooking { animation: bob 1.2s ease-in-out infinite alternate; }
+.reelstatus .failed { color: #a5432f; }
