@@ -286,6 +286,7 @@ function groceries() {
     const r = recipes.find(x => x.slug === slug);
     if (!r) continue;
     for (const sec of r.ingredients) for (const i of sec.items) {
+      if (i.shop === false) continue; // e.g. water
       const key = `${i.item.toLowerCase()}|${i.unit || ''}`;
       const m = merged.get(key) || { key, item: i.item, unit: i.unit, qty: null, aisle: AISLES.includes(i.aisle) ? i.aisle : 'other' };
       if (i.qty != null) m.qty = (m.qty || 0) + i.qty * p / r.servings;

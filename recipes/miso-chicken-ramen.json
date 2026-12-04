@@ -1,0 +1,61 @@
+{
+  "slug": "miso-chicken-ramen",
+  "title": "miso chicken ramen",
+  "tagline": "a big warm hug you can slurp",
+  "status": "try",
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/Dd6fHKfMKuJ/", "creator": "@thehealchef" },
+  "servings": 1,
+  "servingsLabel": "bowl",
+  "minutes": 40,
+  "fridgeDays": 3,
+  "paper": "sketch",
+  "accent": "#3f6c9e",
+  "art": "art/miso-chicken-ramen.svg",
+  "tags": ["dinner", "soup", "asian", "comfort"],
+  "ingredients": [
+    { "name": "soy egg", "items": [
+      { "qty": 1, "unit": "pc", "item": "egg", "aisle": "dairy & eggs" },
+      { "qty": 30, "unit": "ml", "item": "soy sauce", "aisle": "pantry" },
+      { "qty": 15, "unit": "ml", "item": "mirin", "aisle": "pantry" },
+      { "qty": 15, "unit": "ml", "item": "water", "shop": false }
+    ]},
+    { "name": "chicken", "items": [
+      { "qty": 1, "unit": "pc", "item": "chicken thigh", "note": "boneless, skinless", "aisle": "meat & fish" },
+      { "qty": 15, "unit": "ml", "item": "soy sauce", "aisle": "pantry" },
+      { "qty": 5, "unit": "ml", "item": "sesame oil", "aisle": "pantry" },
+      { "qty": 5, "unit": "ml", "item": "honey", "aisle": "pantry" },
+      { "qty": 1, "unit": "pc", "item": "garlic clove", "note": "grated", "aisle": "produce" }
+    ]},
+    { "name": "broth", "items": [
+      { "qty": 5, "unit": "ml", "item": "sesame oil", "aisle": "pantry" },
+      { "qty": 1, "unit": "pc", "item": "garlic clove", "note": "chopped", "aisle": "produce" },
+      { "qty": 5, "unit": "g", "item": "fresh ginger", "note": "grated", "aisle": "produce" },
+      { "qty": 400, "unit": "ml", "item": "chicken stock", "aisle": "pantry" },
+      { "qty": 25, "unit": "g", "item": "white miso paste", "aisle": "pantry" },
+      { "qty": 15, "unit": "ml", "item": "soy sauce", "aisle": "pantry" },
+      { "qty": 5, "unit": "ml", "item": "mirin", "aisle": "pantry" },
+      { "qty": 2.5, "unit": "ml", "item": "rice vinegar", "aisle": "pantry" }
+    ]},
+    { "name": "to finish", "items": [
+      { "qty": 1, "unit": "portion", "item": "ramen noodles", "aisle": "pantry" },
+      { "qty": 1, "unit": "pc", "item": "baby bok choy", "aisle": "produce" },
+      { "qty": null, "item": "chilli oil", "note": "to taste", "aisle": "pantry" },
+      { "qty": null, "item": "spring onions", "note": "lots", "aisle": "produce" }
+    ]}
+  ],
+  "steps": [
+    { "text": "Boil the egg for exactly 6½ minutes, then drop it straight into ice water.", "timer": 6.5 },
+    { "text": "Peel it and let it soak in the soy sauce, mirin and water: at least 2 hours, overnight is even better." },
+    { "text": "Mix the soy sauce, sesame oil, honey and grated garlic, and coat the chicken thigh in it." },
+    { "text": "Sear the chicken in a hot pan until it's caramelised and cooked through, about 5 minutes a side. Let it rest, then slice.", "timer": 10 },
+    { "text": "For the broth, fry the garlic and ginger in the sesame oil for a minute. Add the stock, soy sauce, mirin and rice vinegar and simmer for 10 minutes.", "timer": 10 },
+    { "text": "Turn the heat right down and whisk in the miso. Don't let it boil again." },
+    { "text": "Cook the noodles as the packet says, and quickly cook the bok choy in the pan or the noodle water." },
+    { "text": "Build the bowl: noodles, broth, sliced chicken, the halved egg, bok choy, a spoon of chilli oil and plenty of spring onions." }
+  ],
+  "tips": [
+    "Take the egg out at 6½ minutes on the dot for a jammy yolk.",
+    "Once the miso is in, keep the broth below a boil.",
+    "Make a few soy eggs at once; they keep 3 days in the fridge."
+  ]
+}
