@@ -510,7 +510,10 @@ function pantry() {
     $('#mic').classList.add('on');
     rec.onresult = e => { q.value = (q.value + ' ' + e.results[0][0].transcript).trim(); };
     rec.onend = () => $('#mic')?.classList.remove('on');
-    rec.start();
+    // iPhone web apps often refuse speech recognition: fall back to the keyboard's own dictation mic
+    const fallback = why => { $('#mic')?.classList.remove('on'); q.focus(); alert(`The mic didn't start (${why}). Tap the 🎤 on your keyboard to dictate instead.`); };
+    rec.onerror = e => e.error !== 'no-speech' && e.error !== 'aborted' && fallback(e.error);
+    try { rec.start(); } catch (err) { fallback(err.message); }
   });
   app.onclick = e => {
     const c = e.target.closest('[data-copy]')?.dataset.copy;
