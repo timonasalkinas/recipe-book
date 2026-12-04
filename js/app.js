@@ -63,7 +63,7 @@ function render(html) {
   fillArt(app);
 }
 
-const tabs = cur => `<nav class="tabs">${[['try', 'to try'], ['keepers', 'keepers'], ['groceries', 'groceries']]
+const tabs = cur => `<nav class="tabs">${[['try', 'to try'], ['keepers', 'keepers'], ['pantry', 'pantry'], ['groceries', 'groceries']]
   .map(([k, l]) => `<a href="#/${k}" class="tab ${k === cur ? 'on' : ''}" ${k === cur ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
 
 function home(tab) {
@@ -93,6 +93,16 @@ function ingredientsHTML(r, p) {
     }).join('')}</ul>`).join('');
 }
 
+const MACROS = [['kcal', 'calories', ''], ['protein', 'protein', ' g'], ['fiber', 'fiber', ' g'], ['carbs', 'carbs', ' g'], ['fat', 'fat', ' g']];
+const num = n => n < 10 ? +n.toFixed(1) : Math.round(n);
+function macrosHTML(r, p) {
+  const m = r.macros;
+  return `<p class="mh">per ${esc(r.servingsLabel?.replace(/s$/, '') || 'portion')}</p>
+    <dl>${MACROS.map(([k, l, u]) => `<dt>${l}</dt><dd>${num(m[k])}${u}</dd>`).join('')}</dl>
+    ${p > 1 ? `<p class="mh">all ${p}: ${num(m.kcal * p)} kcal · ${num(m.protein * p)} g protein</p>` : ''}
+    <p class="muted est">estimated</p>`;
+}
+
 function sourceHTML(r) {
   const s = r.source || {};
   if (s.url) return `<p class="source">from <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.creator || 'the original post')}</a></p>`;
@@ -120,6 +130,7 @@ function recipe(r) {
     <div class="pages">
       <article class="sheet page paper-${r.paper}">
         <span class="tape tl"></span>
+        ${r.macros ? `<details class="macros"><summary aria-label="macros">${Math.round(r.macros.kcal)}<small>kcal</small></summary><div class="card" id="mac">${macrosHTML(r, p)}</div></details>` : ''}
         <h1 class="script title">${esc(r.title)}</h1>
         ${r.tagline ? `<p class="tagline">${esc(r.tagline)}</p>` : ''}
         <figure class="polaroid big" style="margin-inline:6px"><span class="tape"></span><div class="art" data-art="${r.slug}" role="img" aria-label="drawing of ${esc(r.title)}"></div></figure>
@@ -154,6 +165,7 @@ function recipe(r) {
     setPortions(r, p);
     $('#pn').textContent = p;
     $('#ings').innerHTML = ingredientsHTML(r, p);
+    if (r.macros) $('#mac').innerHTML = macrosHTML(r, p);
   });
   $('#addg').onclick = () => {
     const g = store.get('groceries', {});
@@ -281,18 +293,20 @@ $('#timers').addEventListener('click', e => {
 function groceries() {
   const list = store.get('groceries', {});
   const ticked = store.get('ticked', {});
+  const extras = store.get('extras', []); // single items the pantry chat put on the list
   const merged = new Map();
+  const add = (i, f) => {
+    if (i.shop === false) return; // e.g. water
+    const key = `${i.item.toLowerCase()}|${i.unit || ''}`;
+    const m = merged.get(key) || { key, item: i.item, unit: i.unit, qty: null, aisle: AISLES.includes(i.aisle) ? i.aisle : 'other' };
+    if (i.qty != null) m.qty = (m.qty || 0) + i.qty * f;
+    merged.set(key, m);
+  };
   for (const [slug, p] of Object.entries(list)) {
     const r = recipes.find(x => x.slug === slug);
-    if (!r) continue;
-    for (const sec of r.ingredients) for (const i of sec.items) {
-      if (i.shop === false) continue; // e.g. water
-      const key = `${i.item.toLowerCase()}|${i.unit || ''}`;
-      const m = merged.get(key) || { key, item: i.item, unit: i.unit, qty: null, aisle: AISLES.includes(i.aisle) ? i.aisle : 'other' };
-      if (i.qty != null) m.qty = (m.qty || 0) + i.qty * p / r.servings;
-      merged.set(key, m);
-    }
+    if (r) for (const sec of r.ingredients) for (const i of sec.items) add(i, p / r.servings);
   }
+  extras.forEach(i => add(i, 1));
   const items = [...merged.values()];
   const left = items.filter(i => !ticked[i.key]).length;
   const chosen = Object.entries(list).map(([s, p]) => [recipes.find(x => x.slug === s), p]).filter(([r]) => r);
@@ -315,7 +329,8 @@ function groceries() {
       <p class="ty">${items.length} ITEMS · <span id="left">${left}</span> TO GET</p>
       <p class="ty">THANK YOU! :)</p>
     </div>
-    <div class="onlist">${chosen.map(([r, p]) => `<span class="chip">${esc(r.title)} · ${p}<button data-rm="${r.slug}" aria-label="remove ${esc(r.title)}">✕</button></span>`).join('')}</div>
+    <div class="onlist">${chosen.map(([r, p]) => `<span class="chip">${esc(r.title)} · ${p}<button data-rm="${r.slug}" aria-label="remove ${esc(r.title)}">✕</button></span>`).join('')}
+      ${extras.length ? `<span class="chip">from the pantry chat · ${extras.length}<button data-rm="extras" aria-label="remove the pantry chat items">✕</button></span>` : ''}</div>
     <div class="addg"><button class="btn" id="clearall">start a new list</button></div>`
     : `<p class="empty">The list is empty. Open a recipe and tap <b>+ groceries</b>.</p>`}
   </div>`);
@@ -331,8 +346,180 @@ function groceries() {
       return;
     }
     const rm = e.target.closest('[data-rm]')?.dataset.rm;
+    if (rm === 'extras') { store.set('extras', []); return groceries(); }
     if (rm) { const g = store.get('groceries', {}); delete g[rm]; store.set('groceries', g); return groceries(); }
-    if (e.target.closest('#clearall') && confirm('Clear the whole list?')) { store.set('groceries', {}); store.set('ticked', {}); groceries(); }
+    if (e.target.closest('#clearall') && confirm('Clear the whole list?')) { store.set('groceries', {}); store.set('extras', []); store.set('ticked', {}); groceries(); }
+  };
+}
+
+// ---------- pantry chat: Claude Haiku 5.5 over the API, like Tempo's fast brain ----------
+// The API key is pasted once on the phone and kept in its localStorage only, never in the repo.
+// shortcut: the browser calls the API directly (no server), so the key lives on the device; move it to a small proxy if friends get access.
+const SYSTEM = `You are the pantry helper inside a hand-drawn recipe book app on the user's phone. He tells you what's in his kitchen and you help him cook from it, cheaply and lazily: use up what he has, the fewest missing items, simple steps.
+How to help:
+1. First, the recipes from his book he can make (or nearly make) with what he has. Write a book recipe as [[slug]] so it becomes a link, and say what's missing, if anything.
+2. Then 2-3 new ideas of your own, simple and cheap.
+3. Before you write out a full recipe, ask about the one or two key ingredients you're not sure he has ("do you have X?"). If he doesn't: suggest a swap, another recipe, or offer to put it on his grocery list. Only call add_to_groceries once he says yes.
+A full recipe: metric units (g, ml), a short ingredient list, numbered steps, and a last line estimating per portion: kcal, protein, fiber, carbs, fat.
+When he likes a recipe of yours and wants to keep it, call save_recipe with the whole recipe.
+His messages are often dictated by voice: the transcription can have wrong or missing words. Work out what he most likely meant; if it is truly unclear, ask one short question.
+Write like a mate texting: short, plain text, contractions. "- " lists and numbered steps are fine; no markdown headings, bold or tables. Reply in the language he used (English, French or Lithuanian).`;
+
+const TOOLS = [
+  {
+    name: 'add_to_groceries', description: 'Put things on his grocery list. Either a recipe from his book (recipe_slug + portions) or single items.',
+    input_schema: {
+      type: 'object', properties: {
+        recipe_slug: { type: 'string', description: 'slug of a book recipe' },
+        portions: { type: 'number' },
+        items: { type: 'array', items: { type: 'object', properties: {
+          item: { type: 'string' }, qty: { type: 'number' }, unit: { type: 'string', enum: ['g', 'ml', 'pc', 'tsp', 'tbsp'] },
+          aisle: { type: 'string', enum: AISLES },
+        }, required: ['item'] } },
+      },
+    },
+  },
+  {
+    name: 'save_recipe', description: 'Save a recipe of yours that he liked to his "new from chat" list, so it can be added to the book later.',
+    input_schema: { type: 'object', properties: { title: { type: 'string' }, recipe: { type: 'string', description: 'the whole recipe: ingredients, steps, per-portion macros' } }, required: ['title', 'recipe'] },
+  },
+];
+
+function runTool(name, input) {
+  if (name === 'add_to_groceries') {
+    const done = [];
+    const r = recipes.find(x => x.slug === input.recipe_slug);
+    if (r) { const g = store.get('groceries', {}); g[r.slug] = input.portions || r.servings; store.set('groceries', g); done.push(r.title); }
+    const items = (input.items || []).filter(i => i?.item).map(i => ({ item: String(i.item), qty: +i.qty || null, unit: i.unit, aisle: i.aisle }));
+    if (items.length) { store.set('extras', [...store.get('extras', []), ...items]); done.push(...items.map(i => i.item)); }
+    return done.length ? `Added: ${done.join(', ')}` : 'Error: nothing to add (unknown recipe slug?)';
+  }
+  if (name === 'save_recipe') {
+    store.set('inbox', [...store.get('inbox', []), { title: String(input.title), recipe: String(input.recipe), at: Date.now() }]);
+    return 'Saved.';
+  }
+  return `Error: unknown tool ${name}`;
+}
+
+async function callClaude(key, messages, book) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({
+      model: 'claude-haiku-5-5', max_tokens: 4096, output_config: { effort: 'low' },
+      system: [{ type: 'text', text: SYSTEM }, { type: 'text', text: `His book (slug, title, ingredients):\n${book}` }],
+      tools: TOOLS, messages,
+    }),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(res.status === 401 ? 'That API key was refused. Check it and paste it again.' : j.error?.message || `Claude said ${res.status}`);
+  return j;
+}
+
+// One chat turn, with tool calls in between. Returns the reply text.
+async function pantryChat(text) {
+  const key = store.get('key');
+  const book = recipes.map(r => `${r.slug} | ${r.title} | ${r.ingredients.flatMap(s => s.items.filter(i => i.shop !== false).map(i => i.item)).join(', ')}`).join('\n');
+  const history = store.get('chat', []);
+  const messages = [...history, { role: 'user', content: `<pantry>\n${store.get('pantry', '') || '(not written yet)'}\n</pantry>\n\n${text}` }];
+  for (let round = 0; round < 6; round++) {
+    const res = await callClaude(key, messages, book);
+    messages.push({ role: 'assistant', content: res.content });
+    const uses = res.content.filter(b => b.type === 'tool_use');
+    if (res.stop_reason !== 'tool_use' || !uses.length) {
+      const reply = res.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim()
+        || (res.stop_reason === 'refusal' ? "Sorry, I can't help with that one." : '…');
+      store.set('chat', [...history, { role: 'user', content: text }, { role: 'assistant', content: reply }].slice(-12));
+      return reply;
+    }
+    messages.push({ role: 'user', content: uses.map(u => {
+      let out;
+      try { out = runTool(u.name, u.input || {}); } catch (e) { out = `Error: ${e.message}`; }
+      return { type: 'tool_result', tool_use_id: u.id, content: out };
+    }) });
+  }
+  return 'Done, that took a few steps. Check your grocery list.';
+}
+
+// reply text -> safe HTML, [[slug]] -> link to that recipe
+const bubble = (role, text) => `<p class="msg ${role}">${esc(text).replace(/\[\[([\w-]+)\]\]/g, (m, s) => {
+  const r = recipes.find(x => x.slug === s);
+  return r ? `<a href="#/r/${s}">${esc(r.title)}</a>` : esc(s);
+})}</p>`;
+
+function pantry() {
+  const key = store.get('key');
+  const inbox = store.get('inbox', []);
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  render(`<div class="sheet paper-grid pantry">
+    ${tabs('pantry')}
+    <header class="cover"><h1 class="script">what can I cook?</h1></header>
+    ${key ? `
+    <h2 class="label" style="--accent:#7aa35a">in my kitchen</h2>
+    <textarea id="have" rows="3" placeholder="eggs, half an onion, rice, spinach…">${esc(store.get('pantry', ''))}</textarea>
+    <div id="log" aria-live="polite">${store.get('chat', []).map(m => bubble(m.role, m.content)).join('')
+      || '<p class="muted empty" style="padding:14px 0">Write what you have, then ask me: “what can I make tonight?”</p>'}</div>
+    <form id="ask" class="askrow">
+      <textarea id="q" rows="1" placeholder="ask me…" aria-label="message"></textarea>
+      ${SR ? '<button type="button" class="btn" id="mic" aria-label="talk">🎙</button>' : ''}
+      <button class="btn primary" aria-label="send">→</button>
+    </form>
+    <div class="addg"><button class="btn" id="newchat">new chat</button><button class="btn" id="forget">change key</button></div>
+    ${inbox.length ? `<h2 class="label" style="--accent:#e0a3b0">new from chat</h2>
+      <ul class="inbox">${inbox.map((s, k) => `<li><span class="script">${esc(s.title)}</span>
+        <button class="btn" data-copy="${k}">copy for Claude</button><button class="btn" data-drop="${k}" aria-label="remove ${esc(s.title)}">✕</button></li>`).join('')}</ul>
+      <p class="muted">Paste it to me in Claude Code and I'll turn it into a full page with a drawing.</p>` : ''}`
+    : `<aside class="sticky"><span class="tape"></span><b>one-time setup</b>
+      <p>The pantry chat uses your Anthropic API key (the same kind as Tempo's). It stays on this phone only.</p>
+      <form id="setkey"><input id="k" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="API key"><button class="btn primary">save</button></form>
+    </aside>`}
+  </div>`);
+
+  $('#setkey')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const k = $('#k').value.trim();
+    if (!k.startsWith('sk-ant-')) return alert('That doesn\'t look like an Anthropic key (it starts with sk-ant-).');
+    store.set('key', k);
+    pantry();
+  });
+  if (!key) return;
+
+  const log = $('#log');
+  log.scrollTop = log.scrollHeight;
+  $('#have').addEventListener('input', e => store.set('pantry', e.target.value));
+  $('#newchat').onclick = () => { store.set('chat', []); pantry(); };
+  $('#forget').onclick = () => { if (confirm('Remove the API key from this phone?')) { localStorage.removeItem('rb.key'); pantry(); } };
+  const q = $('#q');
+  $('#ask').addEventListener('submit', async e => {
+    e.preventDefault();
+    const text = q.value.trim();
+    if (!text || log.querySelector('.thinking')) return;
+    q.value = '';
+    log.querySelector('.empty')?.remove();
+    log.insertAdjacentHTML('beforeend', bubble('user', text) + '<p class="msg assistant thinking">thinking…</p>');
+    log.scrollTop = log.scrollHeight;
+    let reply;
+    try { reply = bubble('assistant', await pantryChat(text)); } catch (err) { reply = `<p class="msg error">${esc(err.message)}</p>`; }
+    log.querySelector('.thinking').outerHTML = reply;
+    log.scrollTop = log.scrollHeight;
+  });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#ask').requestSubmit(); } });
+  $('#mic')?.addEventListener('click', () => {
+    const rec = new SR();
+    rec.lang = navigator.language;
+    $('#mic').classList.add('on');
+    rec.onresult = e => { q.value = (q.value + ' ' + e.results[0][0].transcript).trim(); };
+    rec.onend = () => $('#mic')?.classList.remove('on');
+    rec.start();
+  });
+  app.onclick = e => {
+    const c = e.target.closest('[data-copy]')?.dataset.copy;
+    if (c) {
+      const s = inbox[c];
+      navigator.clipboard.writeText(`Add this recipe from my pantry chat to the book:\n\n${s.title}\n\n${s.recipe}`).then(() => stamp('copied!'));
+    }
+    const d = e.target.closest('[data-drop]')?.dataset.drop;
+    if (d && confirm(`Remove “${inbox[d].title}”?`)) { inbox.splice(d, 1); store.set('inbox', inbox); pantry(); }
   };
 }
 
@@ -346,6 +533,7 @@ function route() {
     if (r) return sub === 'cook' ? cook(r) : recipe(r);
   }
   if (a === 'groceries') return groceries();
+  if (a === 'pantry') return pantry();
   if (a === 'try' || a === 'keepers') return home(a);
   location.replace(recipes.some(r => statusOf(r) === 'keeper') ? '#/keepers' : '#/try');
 }

@@ -8,6 +8,7 @@
   "servingsLabel": "bowl",
   "minutes": 40,
   "fridgeDays": 3,
+  "macros": { "kcal": 790, "protein": 52, "fiber": 5, "carbs": 82, "fat": 28 },
   "paper": "sketch",
   "accent": "#3f6c9e",
   "art": "art/miso-chicken-ramen.svg",

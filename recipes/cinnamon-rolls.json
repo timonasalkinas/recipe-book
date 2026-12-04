@@ -8,6 +8,7 @@
   "servingsLabel": "rolls",
   "minutes": 165,
   "fridgeDays": 4,
+  "macros": { "kcal": 350, "protein": 5.5, "fiber": 1.7, "carbs": 51, "fat": 14 },
   "paper": "lined",
   "accent": "#c47a45",
   "art": "art/cinnamon-rolls.svg",
