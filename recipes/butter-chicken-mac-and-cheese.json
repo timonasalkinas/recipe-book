@@ -1,0 +1,87 @@
+{
+  "slug": "butter-chicken-mac-and-cheese",
+  "title": "butter chicken mac and cheese",
+  "tagline": "two comfort classics, one bubbling cheesy pot",
+  "status": "try",
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/DgDp0BLzhmA/", "creator": "@thejoemustgoon_" },
+  "servings": 6,
+  "servingsLabel": "portions",
+  "minutes": 95,
+  "fridgeDays": 3,
+  "macros": { "kcal": 860, "protein": 44, "fiber": 4, "carbs": 62, "fat": 48 },
+  "paper": "kraft",
+  "accent": "#d9662b",
+  "art": "art/butter-chicken-mac-and-cheese.svg",
+  "tags": ["dinner", "pasta", "indian", "comfort"],
+  "ingredients": [
+    { "name": "chicken", "items": [
+      { "qty": 5, "unit": "pc", "weight": 600, "item": "chicken thigh", "note": "boneless, skinless", "aisle": "meat & fish" },
+      { "qty": 100, "unit": "g", "item": "plain yogurt", "aisle": "dairy & eggs" },
+      { "qty": 2, "unit": "pc", "item": "garlic clove", "note": "grated", "aisle": "produce" },
+      { "qty": 10, "unit": "g", "item": "fresh ginger", "note": "grated", "aisle": "produce" },
+      { "qty": 1, "unit": "tsp", "item": "kashmiri chilli powder", "aisle": "spices",
+        "swap": { "ask": "kashmiri chilli 1 tsp → your paprika, 1 tsp (plus a pinch of cayenne)?", "qty": 1, "unit": "tsp", "item": "paprika", "note": "plus a pinch of cayenne" } },
+      { "qty": 1, "unit": "tsp", "item": "garam masala", "aisle": "spices",
+        "swap": { "ask": "garam masala 1 tsp → your curry powder, 1 tsp?", "qty": 1, "unit": "tsp", "item": "curry powder" } },
+      { "qty": 0.5, "unit": "tsp", "item": "turmeric", "aisle": "spices" },
+      { "qty": 1, "unit": "tsp", "item": "salt", "aisle": "spices" },
+      { "qty": 15, "unit": "ml", "item": "lemon juice", "note": "about ½ lemon", "aisle": "produce" }
+    ]},
+    { "name": "cheese sauce", "items": [
+      { "qty": 30, "unit": "g", "item": "butter", "aisle": "dairy & eggs" },
+      { "qty": 30, "unit": "g", "item": "plain flour", "aisle": "baking" },
+      { "qty": 0.5, "unit": "tsp", "item": "paprika", "aisle": "spices" },
+      { "qty": 0.5, "unit": "tsp", "item": "garlic powder", "aisle": "spices" },
+      { "qty": null, "item": "pepper", "note": "a few grinds", "aisle": "spices" },
+      { "qty": 250, "unit": "ml", "item": "milk", "aisle": "dairy & eggs" },
+      { "qty": 250, "unit": "ml", "item": "heavy cream", "note": "or double cream", "aisle": "dairy & eggs" },
+      { "qty": 150, "unit": "g", "item": "cheddar", "note": "grated from the block", "aisle": "dairy & eggs" }
+    ]},
+    { "name": "butter chicken sauce", "items": [
+      { "qty": 50, "unit": "g", "item": "cashews", "note": "unsalted", "aisle": "pantry" },
+      { "qty": 30, "unit": "g", "item": "butter", "aisle": "dairy & eggs" },
+      { "qty": 1, "unit": "pc", "weight": 150, "item": "onion", "note": "finely chopped", "aisle": "produce" },
+      { "qty": 3, "unit": "pc", "item": "garlic clove", "note": "chopped", "aisle": "produce" },
+      { "qty": 10, "unit": "g", "item": "fresh ginger", "note": "grated", "aisle": "produce" },
+      { "qty": 1, "unit": "tsp", "item": "kashmiri chilli powder", "aisle": "spices",
+        "swap": { "ask": "kashmiri chilli 1 tsp → your paprika, 1 tsp (plus a pinch of cayenne)?", "qty": 1, "unit": "tsp", "item": "paprika", "note": "plus a pinch of cayenne" } },
+      { "qty": 1, "unit": "tsp", "item": "garam masala", "aisle": "spices",
+        "swap": { "ask": "garam masala 1 tsp → your curry powder, 1 tsp?", "qty": 1, "unit": "tsp", "item": "curry powder" } },
+      { "qty": 1, "unit": "tsp", "item": "cumin", "aisle": "spices" },
+      { "qty": 1, "unit": "pc", "weight": 400, "item": "can of crushed tomatoes", "aisle": "pantry" },
+      { "qty": 15, "unit": "ml", "item": "honey", "aisle": "pantry" },
+      { "qty": 10, "unit": "g", "item": "fresh coriander", "note": "chopped, plus extra to finish", "aisle": "produce" },
+      { "qty": 1, "unit": "tbsp", "item": "kasuri methi", "note": "dried fenugreek leaves", "aisle": "spices",
+        "swap": { "ask": "no kasuri methi? leave it out (it's only 1 tbsp)?", "omit": true } }
+    ]},
+    { "name": "to finish", "items": [
+      { "qty": 300, "unit": "g", "item": "cavatappi or macaroni", "aisle": "pantry" },
+      { "qty": 100, "unit": "g", "item": "mozzarella", "note": "grated", "aisle": "dairy & eggs" },
+      { "qty": 50, "unit": "g", "item": "cheddar", "note": "grated", "aisle": "dairy & eggs" },
+      { "qty": 30, "unit": "g", "item": "panko breadcrumbs", "aisle": "bakery" }
+    ]}
+  ],
+  "steps": [
+    { "text": "Mix the yogurt, garlic, ginger, spices, salt and lemon juice, and coat the chicken in it. Leave it 30 minutes (or overnight in the fridge).", "timer": 30 },
+    { "text": "Meanwhile, cover the cashews with boiling water so they soften for blending.", "timer": 10 },
+    { "text": "Air fry the chicken at 190 °C, flipping halfway, until no longer pink in the middle.", "timer": 17, "batch": 3 },
+    { "text": "Shred the chicken with two forks and set it aside." },
+    { "text": "Cheese sauce: melt the butter in a pot, add the paprika, garlic powder, pepper and flour, and whisk for 1–2 minutes. This paste (a roux) is what thickens the sauce." },
+    { "text": "Whisk in the milk a splash at a time so it stays smooth, then the cream. Simmer gently until it coats a spoon.", "timer": 5 },
+    { "text": "Turn the heat to low and stir in the 150 g cheddar a handful at a time until melted. Set aside." },
+    { "text": "Butter chicken sauce: melt the butter in a big pan and soften the onion.", "timer": 5 },
+    { "text": "Add the garlic, ginger and spices and stir for a minute until fragrant." },
+    { "text": "Add the tomatoes, drained cashews and honey and simmer.", "timer": 10 },
+    { "text": "Blend it smooth in the Vitamix (fill it at most halfway and start slow, hot sauce pushes the lid up), then pour it back into the pan." },
+    { "text": "Stir in the shredded chicken, coriander and kasuri methi (crush the leaves between your palms first)." },
+    { "text": "Pour the cheese sauce into the butter chicken and mix." },
+    { "text": "Boil the pasta in salted water 2 minutes less than the packet says (it finishes in the Foodi), drain and stir it into the sauce.", "timer": 8 },
+    { "text": "In the Foodi pot, layer half the pasta, half the mozzarella and cheddar, the rest of the pasta, the rest of the cheese, then the panko." },
+    { "text": "Bake at 175 °C until bubbling and golden on top. Let it sit 5 minutes, scatter coriander and serve.", "timer": 15 }
+  ],
+  "tips": [
+    "The original roasts the chicken on a tray and bakes the finished dish in a hot oven until golden; the Foodi does both here.",
+    "Grate the cheese yourself: pre-grated has starch on it that makes the sauce grainy.",
+    "Keep the cheese sauce on low once the cheese goes in, boiling makes it split."
+  ]
+}
