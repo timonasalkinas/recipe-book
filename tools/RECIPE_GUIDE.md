@@ -14,7 +14,7 @@ Don't touch any other file, and don't run commands, commit or push: the worker c
 - A step that has to be repeated per basket gets `"batch": <portions per basket>`. The app then shows "2 batches" and adds the time when he picks more portions.
 - **His cupboard** (`kitchen.json` → `cupboard`): name those ingredients exactly as written there (`soy sauce`, `red miso paste`, `chicken stock cube`), so the grocery list knows he has them.
 - **Swaps:** when the recipe needs something he doesn't have but his cupboard has something close, keep the original ingredient and add a `swap` that he answers yes/no in the app, with the amount adjusted. To drop a tiny optional ingredient, use `"swap": { "ask": "...", "omit": true }`. Never swap silently, and don't swap when it would really change the dish.
-- Metric only (g, ml); convert cups. Add an estimated `weight` in grams to things he'd weigh or compare: a chicken thigh, an onion, a can. Not eggs.
+- Metric only (g, ml); convert cups. Add an estimated `weight` in grams to things he'd weigh or compare: a chicken thigh, an onion, a can. Not eggs. `weight` is the total for the whole `qty` (4 thighs → 500), not per piece.
 
 ## recipes/<slug>.json
 ```json

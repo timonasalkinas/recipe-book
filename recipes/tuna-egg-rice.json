@@ -16,7 +16,7 @@
   "ingredients": [
     { "name": "base", "items": [
       { "qty": 60, "unit": "g", "item": "white rice", "note": "or 160 g leftover cooked rice", "aisle": "pantry" },
-      { "qty": 2, "unit": "pc", "item": "canned light tuna", "weight": 145, "note": "in water, drained", "aisle": "pantry" },
+      { "qty": 2, "unit": "pc", "item": "tuna can", "weight": 290, "note": "light tuna in water, about 145 g each, drained", "aisle": "pantry" },
       { "qty": 2, "unit": "pc", "item": "egg", "aisle": "dairy & eggs" }
     ]},
     { "name": "to mix in", "items": [

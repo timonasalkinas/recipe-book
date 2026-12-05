@@ -226,7 +226,7 @@ function recipe(r) {
         <div class="meta">
           <span class="portions"><button data-d="-1" aria-label="fewer">−</button><b id="pn">${p}</b> ${esc(r.servingsLabel || 'servings')}<button data-d="1" aria-label="more">+</button></span>
           ${r.minutes ? `<span>${icon('clock')} <b id="mins">${fmtMin(totalMin(r, p))}</b></span>` : ''}
-          ${r.fridgeDays ? `<span>${icon('fridge')} fridge ${r.fridgeDays} days</span>` : ''}
+          ${r.fridgeDays ? `<span>${icon('fridge')} fridge ${r.fridgeDays} day${r.fridgeDays > 1 ? 's' : ''}</span>` : ''}
         </div>
         <div id="ings">${ingredientsHTML(r, p)}</div>
       </article>
