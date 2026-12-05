@@ -1,0 +1,53 @@
+{
+  "slug": "tuna-egg-rice",
+  "title": "tuna egg rice",
+  "tagline": "a can of tuna that finally tastes like something",
+  "status": "try",
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/Df_ztOUu6qJ/", "creator": "@raziyyz" },
+  "servings": 2,
+  "servingsLabel": "portions",
+  "minutes": 20,
+  "fridgeDays": 1,
+  "macros": { "kcal": 405, "protein": 34, "fiber": 1, "carbs": 28, "fat": 16 },
+  "paper": "kraft",
+  "accent": "#d2572b",
+  "art": "art/tuna-egg-rice.svg",
+  "tags": ["lunch", "dinner", "rice", "high-protein", "quick"],
+  "ingredients": [
+    { "name": "base", "items": [
+      { "qty": 60, "unit": "g", "item": "white rice", "note": "or 160 g leftover cooked rice", "aisle": "pantry" },
+      { "qty": 2, "unit": "pc", "item": "canned light tuna", "weight": 145, "note": "in water, drained", "aisle": "pantry" },
+      { "qty": 2, "unit": "pc", "item": "egg", "aisle": "dairy & eggs" }
+    ]},
+    { "name": "to mix in", "items": [
+      { "qty": 30, "unit": "g", "item": "light mayonnaise", "aisle": "pantry" },
+      { "qty": 50, "unit": "g", "item": "spring onions", "note": "sliced", "aisle": "produce" },
+      { "qty": 10, "unit": "ml", "item": "sesame oil", "aisle": "pantry" },
+      { "qty": 15, "unit": "ml", "item": "low-sodium soy sauce", "aisle": "pantry",
+        "swap": { "ask": "low-sodium soy 15 ml → your regular soy sauce, 10 ml (it's saltier)?", "qty": 10, "unit": "ml", "item": "soy sauce" } },
+      { "qty": 10, "unit": "ml", "item": "sriracha", "aisle": "pantry" },
+      { "qty": 1, "unit": "pc", "item": "garlic clove", "note": "minced, optional", "aisle": "produce",
+        "swap": { "ask": "leave out the garlic (it's optional)?", "omit": true } },
+      { "qty": null, "item": "salt", "note": "to taste", "aisle": "spices" },
+      { "qty": null, "item": "pepper", "note": "to taste", "aisle": "spices" }
+    ]},
+    { "name": "seaweed", "items": [
+      { "qty": 2, "unit": "pc", "item": "roasted seaweed snack pack", "note": "1 crushed in, 1 for scooping", "aisle": "pantry" }
+    ]}
+  ],
+  "steps": [
+    { "text": "Rinse the rice, then simmer it with 120 ml water under a lid on low heat until the water is gone. Skip this if you have leftover rice.", "timer": 15 },
+    { "text": "Meanwhile, lower the eggs into boiling water and cook them for 10 minutes for a fully set yolk.", "timer": 10 },
+    { "text": "Cool the eggs in cold water for a couple of minutes, then peel them." },
+    { "text": "Drain the tuna well: press the lid down on the open can and tip out the water." },
+    { "text": "Put the rice, tuna and whole eggs in a big bowl and add the mayo, spring onions, sesame oil, soy sauce, sriracha and garlic (if using)." },
+    { "text": "Crush one pack of seaweed over the top with your hands." },
+    { "text": "Mix it all up hard with a spoon, so the eggs break into small pieces. Taste and add salt and pepper." },
+    { "text": "Eat it by scooping spoonfuls onto the remaining seaweed sheets, like little hand rolls." }
+  ],
+  "tips": [
+    "Leftover rice from the fridge works great; warm it in the microwave for a minute first.",
+    "Buy tuna packed in water, not oil, to keep it light.",
+    "Seaweed snack packs are in the Asian aisle; plain nori sheets torn up work too."
+  ]
+}
