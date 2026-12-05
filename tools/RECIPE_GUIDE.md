@@ -7,7 +7,7 @@ Read this, `kitchen.json` and one existing recipe (`recipes/miso-chicken-ramen.j
 2. `art/<slug>.svg`: the drawing (see "Drawing").
 3. Add the slug to the start of the array in `recipes/index.json`.
 
-Don't touch any other file.
+Don't touch any other file, and don't run commands, commit or push: the worker checks the files, commits and pushes.
 
 ## Write it for his kitchen
 - **No oven.** He has a stovetop, a microwave, a Ninja Foodi 7-in-1 (air fryer, bake/roast, pressure cooker) and a Vitamix. Turn oven steps into Foodi bake/air fry ones: about 15–20 °C lower and a bit shorter than the oven, one basket at a time (about 6 rolls, 2 chicken breasts or 400 g of veg). Use your judgement: stovetop or pressure cooker is fine when it suits the dish better. Put the original method in one tip ("The original bakes it in the oven at 200 °C for 30 min").
