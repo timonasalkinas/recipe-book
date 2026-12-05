@@ -1,0 +1,49 @@
+{
+  "slug": "honey-sriracha-chicken",
+  "title": "honey sriracha chicken with egg fried rice",
+  "tagline": "sticky, sweet, a little fiery, and lunch sorted for two days",
+  "status": "keeper",
+  "source": { "type": "chat", "note": "our pantry chat" },
+  "servings": 2,
+  "servingsLabel": "portions",
+  "minutes": 45,
+  "fridgeDays": 3,
+  "macros": { "kcal": 910, "protein": 72, "fiber": 6, "carbs": 90, "fat": 27 },
+  "paper": "kraft",
+  "accent": "#d9662b",
+  "art": "art/honey-sriracha-chicken.svg",
+  "tags": ["dinner", "meal prep", "asian", "air fryer"],
+  "ingredients": [
+    { "name": "chicken", "items": [
+      { "qty": 4, "unit": "pc", "weight": 500, "item": "chicken thigh", "note": "boneless, skinless", "aisle": "meat & fish" },
+      { "qty": 30, "unit": "ml", "item": "honey", "aisle": "pantry" },
+      { "qty": 30, "unit": "ml", "item": "soy sauce", "aisle": "pantry" },
+      { "qty": 15, "unit": "ml", "item": "sriracha", "note": "more if you like it hot", "aisle": "pantry" },
+      { "qty": 1, "unit": "tsp", "item": "garlic powder", "aisle": "spices" }
+    ]},
+    { "name": "egg fried rice", "items": [
+      { "qty": 400, "unit": "g", "item": "cooked rice", "note": "leftover, from about 140 g raw", "aisle": "pantry" },
+      { "qty": 3, "unit": "pc", "item": "egg", "aisle": "dairy & eggs" },
+      { "qty": 1, "unit": "pc", "weight": 200, "item": "broccoli", "note": "small head, in small florets", "aisle": "produce" },
+      { "qty": 100, "unit": "g", "item": "frozen peas", "aisle": "frozen" },
+      { "qty": 15, "unit": "ml", "item": "olive oil", "aisle": "pantry" },
+      { "qty": 15, "unit": "ml", "item": "soy sauce", "aisle": "pantry" },
+      { "qty": 5, "unit": "ml", "item": "sesame oil", "aisle": "pantry" }
+    ]}
+  ],
+  "steps": [
+    { "text": "Stir the honey, soy sauce, sriracha and garlic powder together. Spoon 1 tbsp into a cup and keep it aside for glazing." },
+    { "text": "Coat the chicken thighs in the rest and leave them for at least 15 minutes (or overnight in the fridge).", "timer": 15 },
+    { "text": "Air fry the thighs in the Foodi at 190 °C for about 18 minutes, flipping halfway. They're done when the juices run clear.", "timer": 18, "batch": 2 },
+    { "text": "Brush on the saved glaze and give them 2 more minutes so it turns sticky.", "timer": 2, "batch": 2 },
+    { "text": "Meanwhile, heat the olive oil in a big pan and fry the broccoli for 4 minutes, until bright green with a few dark spots.", "timer": 4 },
+    { "text": "Add the cold rice and peas and stir-fry over high heat until hot and a little crispy, about 5 minutes. Break up any clumps with the spoon.", "timer": 5 },
+    { "text": "Push the rice to one side, crack the eggs into the gap and scramble them, then stir everything together." },
+    { "text": "Season with the soy sauce and sesame oil. Slice the chicken and pile it on the rice, split over 2 boxes." }
+  ],
+  "tips": [
+    "Day-old rice from the fridge fries best; fresh rice turns mushy.",
+    "Keep the glaze spoon apart from the start: marinade that touched raw chicken can't go on at the end.",
+    "Reheat in the microwave with a splash of water over the rice."
+  ]
+}
