@@ -113,11 +113,17 @@ function home(tab) {
       : `<p class="empty muted">${keepers ? 'Nothing here yet. Cook something from “to try” and keep it!' : 'No recipes yet. Send me a reel!'}</p>`}
     ${keepers ? '' : `<section class="sendreels"><h2 class="label">send reels</h2>
       ${store.get('gh') ? `<form id="reels"><textarea id="links" rows="2" placeholder="paste Instagram links, as many as you like" aria-label="reel links"></textarea>
-        <button class="btn primary">send</button></form><ul class="reelstatus" id="reelstatus"></ul>` : ghSetup}</section>`}
+        <button class="btn primary">send</button></form><ul class="reelstatus" id="reelstatus"></ul>${shortcutHTML()}` : ghSetup}</section>`}
   </div>`);
   if (keepers) return;
   onGhSetup(() => home(tab));
   if (store.get('gh')) reelStatus();
+  $('.shortcut')?.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    await navigator.clipboard.writeText(b.dataset.copy);
+    b.textContent = 'copied ✓';
+  });
   $('#reels')?.addEventListener('submit', async e => {
     e.preventDefault();
     const links = [...new Set($('#links').value.match(/https:\/\/(www\.)?instagram\.com\/(reel|reels|p)\/[\w-]+/g) || [])];
@@ -129,6 +135,20 @@ function home(tab) {
       reelStatus();
     } catch (err) { alert(err.message); }
   });
+}
+
+// one-time setup of an iPhone Shortcut, so a reel goes from Instagram's share button straight to the laptop
+function shortcutHTML() {
+  const copy = (v, label) => `<button type="button" class="chip" data-copy="${esc(v)}">${label}</button>`;
+  return `<details class="shortcut"><summary>share straight from Instagram <span class="muted">(set up once)</span></summary><ol>
+    <li>Open the <b>Shortcuts</b> app, tap <b>+</b>, and name it <b>Add to recipe book</b>.</li>
+    <li>Tap <b>ⓘ</b> (or the name ▾ → Details) and turn on <b>Show in Share Sheet</b>.</li>
+    <li>Add the action <b>Get Contents of URL</b>. Tap “URL” and paste this: ${copy(REPO, 'copy the address')}</li>
+    <li>Tap ▸ to open its options. <b>Method:</b> POST.</li>
+    <li><b>Headers:</b> add new header. Key <code>Authorization</code>, value: ${copy('Bearer ' + store.get('gh'), 'copy your key')}</li>
+    <li><b>Request Body:</b> JSON. Add a Text field with key <code>title</code> and value <code>reel: </code> followed by the <b>Shortcut Input</b> variable (tap it in the bar above the keyboard). Add a second Text field: key <code>body</code>, value <b>Shortcut Input</b>.</li>
+    <li>Add the action <b>Show Notification</b> and type <i>sent to the recipe book 🍳</i>. Tap <b>Done</b>.</li>
+  </ol><p>From then on, in Instagram: tap ➤ under a reel, then <b>Share to…</b> (or <b>⋯</b>), then <b>Add to recipe book</b>. It shows up below as “cooking…”.</p></details>`;
 }
 
 // what the laptop did with the last few things sent (issue titles: "reel: …" while waiting, "reel ✓ …" / "reel ✗ …" when done)
@@ -215,14 +235,13 @@ function recipe(r) {
         <ol class="steps" id="steps">${stepsHTML(r, p)}</ol>
         ${r.tips?.length ? `<aside class="sticky"><span class="tape"></span><b>tips</b><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></aside>` : ''}
         ${sourceHTML(r)}
-        ${keeper ? `<div class="rating" aria-label="rating">${[1, 2, 3, 4, 5].map(n => `<button data-rate="${n}" class="${(mine(r.slug).rating || 0) >= n ? 'on' : ''}" aria-label="${n} hearts">${icon('heart')}</button>`).join('')}</div>` : ''}
+        ${cookedHTML(r)}
       </article>
     </div>
     <div class="dots" aria-hidden="true"></div>
     <div class="actions">
       <a class="btn primary" href="#/r/${r.slug}/cook">let's cook →</a>
       <button class="btn" id="addg">+ groceries</button>
-      <button class="btn" id="keep">${icon(keeper ? 'heart' : 'star')} ${keeper ? 'keeper' : 'keep it'}</button>
     </div>
   </div>`);
 
@@ -245,17 +264,37 @@ function recipe(r) {
     $('#ings').innerHTML = ingredientsHTML(r, p);
   });
   $('#addg').onclick = () => { addRecipe(r, p); stamp('on the list!'); };
-  $('#keep').onclick = () => {
-    const next = keeper ? 'try' : 'keeper';
-    setMine(r.slug, { status: next });
-    if (next === 'keeper') stamp('kept ♥');
-    recipe(r);
-  };
-  $('.rating')?.addEventListener('click', e => {
-    const n = +e.target.closest('[data-rate]')?.dataset.rate;
-    if (!n) return;
-    setMine(r.slug, { rating: n });
-    $$('.rating button').forEach((b, k) => b.classList.toggle('on', k < n));
+  onCooked(r, () => recipe(r));
+}
+
+// ---------- "cooked it": hearts + a note; 4 hearts or more puts it in keepers, fewer keeps it in "to try" ----------
+const KEEP_AT = 4;
+function cookedHTML(r) {
+  const log = mine(r.slug).cooked || [];
+  return `<form class="cooked" id="cooked"><h2 class="label">cooked it</h2>
+    <div class="rating" role="group" aria-label="how good was it">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-rate="${n}" aria-label="${n} of 5 hearts">${icon('heart')}</button>`).join('')}</div>
+    <textarea id="cnote" rows="2" placeholder="a note for next time (more garlic…)" aria-label="note for next time"></textarea>
+    <button class="btn primary">save</button>
+    <p class="muted hint">${KEEP_AT}+ hearts and it goes to keepers</p>
+    ${log.length ? `<ul class="cooklog">${log.slice().reverse().map(c => `<li><b>${new Date(c.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</b> <span class="hearts">${'♥'.repeat(c.rating)}</span>${c.note ? ` ${esc(c.note)}` : ''}</li>`).join('')}</ul>` : ''}
+  </form>`;
+}
+function onCooked(r, done) {
+  const f = $('#cooked');
+  let n = 0;
+  f.addEventListener('click', e => {
+    const b = e.target.closest('[data-rate]');
+    if (!b) return;
+    n = +b.dataset.rate;
+    $$('[data-rate]', f).forEach((x, k) => x.classList.toggle('on', k < n));
+  });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!n) return alert('Tap the hearts first: how good was it?');
+    const cooked = [...(mine(r.slug).cooked || []), { date: new Date().toISOString().slice(0, 10), rating: n, note: $('#cnote').value.trim() }];
+    setMine(r.slug, { cooked, rating: n, status: n >= KEEP_AT ? 'keeper' : 'try' });
+    stamp(n >= KEEP_AT ? 'kept ♥' : 'noted!');
+    done();
   });
 }
 
@@ -276,7 +315,6 @@ document.addEventListener('visibilitychange', () => { if (wake && document.visib
 
 function cook(r) {
   const p = portionsOf(r), f = p / r.servings;
-  const keeper = statusOf(r) === 'keeper';
   const all = itemsOf(r).flatMap(s => s.items);
   render(`<div class="cook recipe" style="--accent:${r.accent}">
     <div class="pages">
@@ -296,7 +334,7 @@ function cook(r) {
       <article class="sheet page paper-${r.paper} enjoy">
         <h2>enjoy!</h2>
         <figure class="polaroid big"><span class="tape"></span><div class="art" data-art="${r.slug}"></div></figure>
-        ${keeper ? `<p>Another good one ${icon('heart')}</p>` : `<p>Was it a good one?</p><button class="btn primary" id="keep">${icon('heart')} add to keepers</button>`}
+        ${cookedHTML(r)}
       </article>
     </div>
     <div class="dots" aria-hidden="true"></div>
@@ -319,7 +357,7 @@ function cook(r) {
     const t = e.target.closest('[data-timer]');
     if (t) startTimer(`${r.title} · ${t.dataset.label}`, +t.dataset.timer);
   });
-  $('#keep')?.addEventListener('click', () => { setMine(r.slug, { status: 'keeper' }); stamp('kept ♥'); setTimeout(() => location.hash = `#/r/${r.slug}`, 900); });
+  onCooked(r, () => setTimeout(() => location.hash = `#/r/${r.slug}`, 900));
 }
 
 // ---------- timers (keep running while you swipe around) ----------
