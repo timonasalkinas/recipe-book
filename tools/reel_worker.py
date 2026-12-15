@@ -6,7 +6,7 @@ For each open issue opened by the owner: download the reel (tools/reel.py), let 
 write the recipe + drawing (tools/RECIPE_GUIDE.md), check the result, commit, push, and
 close the issue with "reel ✓ <title>" or "reel ✗ <reason>" so the app can show it.
 """
-import json, re, shutil, subprocess, sys, time
+import base64, json, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,10 +35,37 @@ def gh(*args):
     return r.stdout
 
 
+VAPID_KEY = Path.home() / ".recipe-book" / "vapid_private.pem"  # signs the pings; never in the repo
+
+
+def notify(title, body):
+    """Ping his phone. The subscription is in the app's backup, in the private data repo."""
+    try:
+        from pywebpush import webpush
+        raw = run(["gh", "api", "repos/timonasalkinas/recipe-book-data/contents/backup.json", "--jq", ".content"]).stdout
+        if not raw.strip():
+            return  # no backup yet, so no phone has turned notifications on
+        push = json.loads(base64.b64decode(raw)).get("data", {}).get("rb.push")
+        if not push:
+            return
+        webpush(json.loads(push), json.dumps({"title": title, "body": body, "url": "./#/try"}),
+                vapid_private_key=str(VAPID_KEY), vapid_claims={"sub": "https://timonasalkinas.github.io"})
+    except Exception as e:  # a missed ping must never stop the worker
+        log(f"notify failed: {e}")
+
+
 def finish(n, kind, ok, text):
     gh("issue", "edit", str(n), "--title", f"{kind} {'✓' if ok else '✗'} {text}"[:120])
     gh("issue", "close", str(n), "--reason", "completed" if ok else "not planned")
     log(f"#{n} {'added' if ok else 'failed'}: {text}")
+    if kind == "remove":
+        return
+    if not ok:
+        notify("😕 that one didn't work", text)
+    elif text == "already in the book":
+        notify("👍 already in your book", "you'd sent that reel before")
+    else:
+        notify(f"🍳 {text} is in your book", "open “to try” to see it")
 
 
 def index(committed=False):

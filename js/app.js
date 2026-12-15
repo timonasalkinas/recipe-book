@@ -10,7 +10,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem('rb.' + k)) ?? d; } catch { return d; } },
-  set: (k, v) => localStorage.setItem('rb.' + k, JSON.stringify(v)),
+  set: (k, v) => { localStorage.setItem('rb.' + k, JSON.stringify(v)); backupSoon(); },
 };
 const mine = slug => store.get('state', {})[slug] || {};
 const setMine = (slug, patch) => { const all = store.get('state', {}); all[slug] = { ...all[slug], ...patch }; store.set('state', all); };
@@ -114,7 +114,7 @@ function home(tab, editing = false) {
       : `<p class="empty muted">${keepers ? 'Nothing here yet. Cook something from “to try” and keep it!' : 'No recipes yet. Send me a reel!'}</p>`}
     ${keepers ? '' : `<section class="sendreels"><h2 class="label">add to the book</h2>
       ${store.get('gh') ? `<form id="reels"><textarea id="links" rows="3" placeholder="paste Instagram links, or a whole recipe from a Claude chat" aria-label="reel links or a recipe"></textarea>
-        <button class="btn primary">send</button></form><ul class="reelstatus" id="reelstatus"></ul>${shortcutHTML()}` : ghSetup}</section>`}
+        <button class="btn primary">send</button></form><ul class="reelstatus" id="reelstatus"></ul>${shortcutHTML()}${pushHTML()}<p class="muted backupline" id="backupline">${backupLine()}</p>` : ghSetup}</section>`}
   </div>`);
   $('#edit')?.addEventListener('click', () => home(tab, !editing));
   $('.shelf')?.addEventListener('click', e => {
@@ -124,7 +124,8 @@ function home(tab, editing = false) {
     if (slug) removeRecipe(slug, () => home(tab, true));
   });
   if (keepers) return;
-  onGhSetup(() => home(tab));
+  onGhSetup(() => { home(tab); checkBackup(); });
+  $('#pushon')?.addEventListener('click', turnOnPush);
   if (store.get('gh')) reelStatus();
   $('.shortcut')?.addEventListener('click', async e => {
     const b = e.target.closest('[data-copy]');
@@ -534,6 +535,7 @@ How to help:
 His kitchen has NO OVEN. He has a stovetop, a microwave, a Ninja Foodi 7-in-1 (air fryer, bake/roast, pressure cooker) and a Vitamix blender. Any dish is fine as long as it works with those: turn oven steps into Foodi bake/air fry ones (about 15-20 °C lower and a bit shorter than the oven, one basket at a time) or stovetop ones.
 His cupboard (seasonings, sauces, stock cubes he always has) is in the context block: count those as available and never put them on the grocery list unless he says he ran out. If a recipe needs something he doesn't have but his cupboard has a close swap, ask him first ("no rice vinegar, ok to swap in a squeeze of lime?") and adjust the amount when you swap.
 A full recipe: metric units (g, ml), with an estimated weight next to things you'd weigh (≈120 g chicken thigh, ≈150 g onion, can sizes) but not eggs, a short ingredient list, numbered steps, and a last line estimating per portion: kcal, protein, fiber, carbs, fat.
+His tastes: he prefers sweet breakfasts (egg ones only sometimes, and ask before suggesting savoury) and never wants potatoes at breakfast. He's on a budget and likes things quick.
 When he likes a recipe of yours and wants to keep it, call save_recipe with the whole recipe.
 His messages are often dictated by voice: the transcription can have wrong or missing words. Work out what he most likely meant; if it is truly unclear, ask one short question.
 Write like a mate texting: short, plain text, contractions. "- " lists and numbered steps are fine; no markdown headings, bold or tables. Reply in the language he used (English, French or Lithuanian).`;
@@ -648,6 +650,84 @@ function onGhSetup(after) {
     store.set('gh', k);
     after();
   });
+}
+
+// ---------- backup: everything on this phone (keys, lists, ratings) in his private repo, so a reinstall loses nothing ----------
+const DATA = 'https://api.github.com/repos/timonasalkinas/recipe-book-data';
+const ghData = (method, body) => fetch(`${DATA}/contents/backup.json`, {
+  method, cache: 'no-store', body: body && JSON.stringify(body),
+  headers: { Authorization: `Bearer ${store.get('gh')}`, Accept: 'application/vnd.github+json' },
+});
+const b64 = str => { let bin = ''; for (const b of new TextEncoder().encode(str)) bin += String.fromCharCode(b); return btoa(bin); };
+const unb64 = str => new TextDecoder().decode(Uint8Array.from(atob(str.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const snapshot = () => Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith('rb.') && !k.startsWith('rb.backup')).map(k => [k, localStorage.getItem(k)]));
+let backupTimer, backupSha, backupState = '';
+
+function backupLine() {
+  if (backupState === 'noaccess') return '⚠ backup is off: your GitHub key can\'t reach recipe-book-data yet.';
+  const at = localStorage.getItem('rb.backup.at');
+  return at ? `backed up ✓ ${new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : '';
+}
+const showBackup = () => { const el = $('#backupline'); if (el) el.textContent = backupLine(); };
+
+function backupSoon() {
+  if (!localStorage.getItem('rb.gh') || localStorage.getItem('rb.backup.checked') !== '1') return; // never overwrite a backup he hasn't been offered yet
+  clearTimeout(backupTimer);
+  backupTimer = setTimeout(backupNow, 3000);
+}
+async function backupNow() {
+  const content = b64(JSON.stringify({ at: new Date().toISOString(), data: snapshot() }, null, 1));
+  try {
+    for (let tries = 0; tries < 2; tries++) {
+      if (!backupSha) { const g = await ghData('GET'); if (g.ok) backupSha = (await g.json()).sha; }
+      const r = await ghData('PUT', { message: 'backup', content, ...(backupSha && { sha: backupSha }) });
+      if (r.ok) { backupSha = (await r.json()).content.sha; backupState = ''; localStorage.setItem('rb.backup.at', new Date().toISOString()); return showBackup(); }
+      if (r.status !== 409 && r.status !== 422) { backupState = r.status === 404 || r.status === 403 ? 'noaccess' : ''; return showBackup(); }
+      backupSha = null; // someone else saved in between: fetch the new version and try again
+    }
+  } catch { } // offline: the next change tries again
+}
+
+// once per phone: if there's a backup, offer it before this phone's data ever overwrites it
+async function checkBackup() {
+  if (!store.get('gh') || localStorage.getItem('rb.backup.checked') === '1') return;
+  try {
+    const r = await ghData('GET');
+    if (r.status === 404) {
+      const repo = await fetch(DATA, { headers: { Authorization: `Bearer ${store.get('gh')}` } });
+      if (!repo.ok) { backupState = 'noaccess'; return showBackup(); }
+    } else if (!r.ok) return;
+    const found = r.ok && await r.json();
+    if (found) {
+      backupSha = found.sha;
+      const { at, data } = JSON.parse(unb64(found.content));
+      const when = new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      if (confirm(`Found your backup from ${when}. Restore it? It replaces what's on this phone.`)) {
+        const key = localStorage.getItem('rb.gh'); // keep the key he just typed, not an older one
+        Object.keys(localStorage).filter(k => k.startsWith('rb.')).forEach(k => localStorage.removeItem(k));
+        Object.entries(data).forEach(([k, v]) => localStorage.setItem(k, v));
+        localStorage.setItem('rb.gh', key);
+        localStorage.setItem('rb.backup.checked', '1');
+        return location.reload();
+      }
+    }
+    localStorage.setItem('rb.backup.checked', '1');
+    backupNow();
+  } catch { }
+}
+
+// ---------- notifications: the laptop pings this phone when a recipe is done (reads the subscription from the backup) ----------
+const PUSH_KEY = 'BD_7fGaRTRhcchuI8JTp6zPvvhxTdfkqgOvuIJnYds1FSwoEtj0PZjJVcd4qrCdDa6UqndIkNUQXNaBhxoJljMU';
+const pushHTML = () => 'PushManager' in window && Notification.permission !== 'denied' && !store.get('push')
+  ? '<button class="btn" id="pushon">🔔 turn on notifications</button>' : '';
+async function turnOnPush() {
+  if (await Notification.requestPermission() !== 'granted') return alert('Notifications are off. You can allow them in Settings → Notifications.');
+  const reg = await navigator.serviceWorker.ready;
+  const key = Uint8Array.from(atob(PUSH_KEY.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  store.set('push', sub.toJSON());
+  $('#pushon')?.remove();
+  stamp('notifications on!');
 }
 
 // reply text -> safe HTML, [[slug]] -> link to that recipe
@@ -770,3 +850,4 @@ if (old) {
 }
 route();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+checkBackup();

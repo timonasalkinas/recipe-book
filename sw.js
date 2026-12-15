@@ -13,3 +13,13 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(e.request))
   );
 });
+
+// the laptop's "recipe is ready" pings
+self.addEventListener('push', e => {
+  const m = e.data?.json() || {};
+  e.waitUntil(self.registration.showNotification(m.title || 'recipe book', { body: m.body || '', icon: 'icons/icon-192.png', data: { url: m.url || './' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(clients.openWindow(e.notification.data.url));
+});
