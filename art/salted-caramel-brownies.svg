@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+<g filter="url(#sketch)">
+<path class="steam" d="M120,40 c-9,-8 9,-13 0,-20 c-8,-7 6,-11 0,-16" fill="none" stroke="#b49c80" stroke-width="3" stroke-linecap="round"/>
+<path class="steam" d="M160,40 c-9,-8 9,-13 0,-20 c-8,-7 6,-11 0,-16" fill="none" stroke="#b49c80" stroke-width="3" stroke-linecap="round"/>
+<path class="steam" d="M200,40 c-9,-8 9,-13 0,-20 c-8,-7 6,-11 0,-16" fill="none" stroke="#b49c80" stroke-width="3" stroke-linecap="round"/>
+<circle class="fill" cx="160" cy="136" r="96" fill="#a7a19a"/>
+<circle class="fill" cx="160" cy="136" r="84" fill="#5a3020"/>
+<circle class="ink" pathLength="1000" cx="160" cy="136" r="96" fill="none" stroke="#2f2218" stroke-width="3"/>
+<circle class="ink" pathLength="1000" cx="160" cy="136" r="84" fill="none" stroke="#2f2218" stroke-width="2"/>
+<path class="ink" pathLength="1000" d="M160,52 V220 M76,136 H244" fill="none" stroke="#2f2218" stroke-width="2.2" stroke-linecap="round"/>
+<path class="ink" pathLength="1000" d="M98,96 c20,-18 40,18 62,0 s40,-16 60,4" fill="none" stroke="#e0a14e" stroke-width="5" stroke-linecap="round"/>
+<path class="ink" pathLength="1000" d="M86,140 c24,-16 44,20 72,2 s46,-18 72,2" fill="none" stroke="#e0a14e" stroke-width="5" stroke-linecap="round"/>
+<path class="ink" pathLength="1000" d="M102,184 c20,-14 38,16 60,0 s38,-14 56,2" fill="none" stroke="#e0a14e" stroke-width="5" stroke-linecap="round"/>
+<g class="bob"><path d="M138,124 c4,10 -4,16 0,24" fill="none" stroke="#e0a14e" stroke-width="4" stroke-linecap="round"/><circle cx="138" cy="150" r="3.5" fill="#e0a14e"/></g>
+<circle class="late" cx="118" cy="110" r="2" fill="#fffaf0"/>
+<circle class="late" cx="196" cy="114" r="2" fill="#fffaf0"/>
+<circle class="late" cx="182" cy="164" r="2" fill="#fffaf0"/>
+<circle class="late" cx="126" cy="168" r="2" fill="#fffaf0"/>
+<circle class="late" cx="212" cy="150" r="2" fill="#fffaf0"/>
+<circle class="late" cx="150" cy="82" r="2" fill="#fffaf0"/>
+<path class="late" d="M110,74 q8,-4 14,2 M200,196 q8,-4 14,2" fill="none" stroke="#3a1d12" stroke-width="2.5" stroke-linecap="round"/>
+</g></svg>

@@ -1,0 +1,52 @@
+{
+  "slug": "salted-caramel-brownies",
+  "title": "gooey salted caramel brownies",
+  "tagline": "fudgy middles, a caramel swirl, no oven needed",
+  "status": "try",
+  "source": { "type": "chat", "note": "my Cooking project" },
+  "servings": 6,
+  "servingsLabel": "pieces",
+  "minutes": 55,
+  "fridgeDays": 4,
+  "macros": { "kcal": 440, "protein": 5, "fiber": 3, "carbs": 46, "fat": 28 },
+  "paper": "kraft",
+  "accent": "#6b3a24",
+  "art": "art/salted-caramel-brownies.svg",
+  "tags": ["dessert", "sweet", "chocolate", "ninja"],
+  "ingredients": [
+    { "name": "salted caramel", "items": [
+      { "qty": 60, "unit": "g", "item": "sugar", "aisle": "baking" },
+      { "qty": 30, "unit": "g", "item": "butter", "aisle": "dairy & eggs" },
+      { "qty": 60, "unit": "ml", "item": "liquid cream", "note": "crème liquide", "aisle": "dairy & eggs" },
+      { "qty": 0.25, "unit": "tsp", "item": "salt", "aisle": "spices" }
+    ]},
+    { "name": "brownies", "items": [
+      { "qty": 100, "unit": "g", "item": "dark chocolate", "note": "chopped", "aisle": "baking" },
+      { "qty": 80, "unit": "g", "item": "butter", "aisle": "dairy & eggs" },
+      { "qty": 120, "unit": "g", "item": "sugar", "note": "brown if you have it, or white", "aisle": "baking" },
+      { "qty": 2, "unit": "pc", "item": "egg", "note": "large", "aisle": "dairy & eggs" },
+      { "qty": 50, "unit": "g", "item": "flour", "aisle": "baking" },
+      { "qty": 15, "unit": "g", "item": "cocoa powder", "note": "makes it richer", "aisle": "baking",
+        "swap": { "ask": "no cocoa powder? leave it out (it's optional)?", "omit": true } },
+      { "qty": null, "item": "salt", "note": "a pinch", "aisle": "spices" }
+    ]}
+  ],
+  "steps": [
+    { "text": "Caramel first: melt the 60 g sugar in a small pan on medium heat. Don't stir, just swirl the pan.", "timer": 8 },
+    { "text": "When it's amber (honey-coloured, not dark brown), take it off the heat and stir in the 30 g butter." },
+    { "text": "Slowly pour in the cream while stirring. It will bubble up hard, that's normal. Stir in the ¼ tsp salt and let it cool." },
+    { "text": "Microwave the chocolate and 80 g butter in a bowl in 30-second bursts, stirring each time, until smooth.", "timer": 1.5 },
+    { "text": "Whisk in the 120 g sugar, then the eggs one at a time." },
+    { "text": "Fold in the flour, cocoa and a pinch of salt with a spoon, only until no flour shows. Overmixing makes it cakey instead of fudgy." },
+    { "text": "Pour into a greased or parchment-lined 15–18 cm round tin or foil tray that fits in the Ninja." },
+    { "text": "Drizzle a few spoons of caramel on top and swirl it in with a knife. Keep the rest for serving." },
+    { "text": "Put the pan on the rack and air crisp (or bake/roast) at 160 °C. At 18 min, poke a toothpick in the middle: you want wet crumbs, not raw batter and not clean. If the top browns too fast, cover it loosely with foil.", "timer": 22, "batch": 6 },
+    { "text": "Let it cool in the pan for at least 15 min. It keeps setting as it cools, so it looks underdone when it comes out: that's the gooey part.", "timer": 15 },
+    { "text": "Drizzle the leftover caramel on top and dig in." }
+  ],
+  "tips": [
+    "Before your first go, check the pan fits in the Ninja with the lid closed.",
+    "No time for caramel? Skip it and you've still got plain gooey brownies.",
+    "Leftover caramel keeps a week in the fridge; microwave it 10 seconds to loosen."
+  ]
+}
