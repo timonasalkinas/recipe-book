@@ -94,8 +94,9 @@ def handle(issue):
         folder = INBOX / f"chat-{n}"
         folder.mkdir(exist_ok=True)
         (folder / "recipe.txt").write_text(f"{title[len('recipe:'):].strip()}\n\n{body}", encoding="utf-8")
-        task = (f"Turn the recipe in inbox/chat-{n}/recipe.txt (one you made up with him in the pantry chat) into a recipe page. "
-                f'Its source is {{"type": "chat", "note": "our pantry chat"}}.')
+        note = "my Cooking project" if "Cooking project" in body else "our pantry chat"
+        task = (f"Turn the recipe in inbox/chat-{n}/recipe.txt (one he worked out with Claude) into a recipe page. "
+                f'Keep his amounts and method, only fitting them to the guide. Its source is {{"type": "chat", "note": "{note}"}}.')
 
     before = set(index(committed=True))  # not the disk: a timed-out run may have left the page uncommitted
     claude = shutil.which("claude")

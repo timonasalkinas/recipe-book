@@ -112,8 +112,8 @@ function home(tab, editing = false) {
           <span class="tape"></span><div class="art" data-art="${r.slug}" data-still></div>
           <span class="script">${esc(r.title)}</span></a>${editing ? `<button class="rmrecipe" data-rm="${r.slug}" aria-label="remove ${esc(r.title)}">✕</button>` : ''}</li>`).join('')}</ul>`
       : `<p class="empty muted">${keepers ? 'Nothing here yet. Cook something from “to try” and keep it!' : 'No recipes yet. Send me a reel!'}</p>`}
-    ${keepers ? '' : `<section class="sendreels"><h2 class="label">send reels</h2>
-      ${store.get('gh') ? `<form id="reels"><textarea id="links" rows="2" placeholder="paste Instagram links, as many as you like" aria-label="reel links"></textarea>
+    ${keepers ? '' : `<section class="sendreels"><h2 class="label">add to the book</h2>
+      ${store.get('gh') ? `<form id="reels"><textarea id="links" rows="3" placeholder="paste Instagram links, or a whole recipe from a Claude chat" aria-label="reel links or a recipe"></textarea>
         <button class="btn primary">send</button></form><ul class="reelstatus" id="reelstatus"></ul>${shortcutHTML()}` : ghSetup}</section>`}
   </div>`);
   $('#edit')?.addEventListener('click', () => home(tab, !editing));
@@ -134,8 +134,20 @@ function home(tab, editing = false) {
   });
   $('#reels')?.addEventListener('submit', async e => {
     e.preventDefault();
-    const links = [...new Set($('#links').value.match(/https:\/\/(www\.)?instagram\.com\/(reel|reels|p)\/[\w-]+/g) || [])];
-    if (!links.length) return alert('No Instagram links in there.');
+    const text = $('#links').value.trim();
+    const links = [...new Set(text.match(/https:\/\/(www\.)?instagram\.com\/(reel|reels|p)\/[\w-]+/g) || [])];
+    // more than a few words around the links: it's a recipe pasted from Claude (it may link its source reel)
+    if (text.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().length > 100) {
+      const title = text.split('\n').map(l => l.replace(/[#*_>`]/g, '').trim()).find(Boolean).slice(0, 80);
+      try {
+        await gh(REPO, { title: `recipe: ${title}`, body: `Pasted from a Claude chat (my Cooking project).\n\n${text}` });
+        $('#links').value = '';
+        stamp('recipe sent!');
+        reelStatus();
+      } catch (err) { alert(err.message); }
+      return;
+    }
+    if (!links.length) return alert('No Instagram links or recipe in there.');
     try {
       for (const url of links) await gh(REPO, { title: `reel: ${url}`, body: url });
       $('#links').value = '';
