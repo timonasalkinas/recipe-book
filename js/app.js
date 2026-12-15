@@ -97,24 +97,32 @@ function render(html) {
 const tabs = cur => `<nav class="tabs">${[['try', 'to try'], ['keepers', 'keepers'], ['pantry', 'pantry'], ['groceries', 'groceries']]
   .map(([k, l]) => `<a href="#/${k}" class="tab ${k === cur ? 'on' : ''}" ${k === cur ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
 
-function home(tab) {
+function home(tab, editing = false) {
   const keepers = tab === 'keepers';
   const list = recipes.filter(r => (statusOf(r) === 'keeper') === keepers);
-  render(`<div class="sheet paper-lined">
+  render(`<div class="sheet paper-lined ${editing ? 'editing' : ''}">
     ${tabs(tab)}
     <header class="cover">
       <h1 class="script">my recipe book</h1>
       <p class="muted">${keepers ? 'the ones we love' : 'saved, waiting to be cooked'} ${icon(keepers ? 'heart' : 'star')}</p>
     </header>
+    ${list.length ? `<button class="chip editbtn" id="edit">${editing ? 'done' : 'remove'}</button>` : ''}
     ${list.length
       ? `<ul class="shelf">${list.map((r, i) => `<li><a class="polaroid" href="#/r/${r.slug}" style="--accent:${r.accent};--tilt:${i % 2 ? 1.6 : -1.8}deg">
           <span class="tape"></span><div class="art" data-art="${r.slug}" data-still></div>
-          <span class="script">${esc(r.title)}</span></a></li>`).join('')}</ul>`
+          <span class="script">${esc(r.title)}</span></a>${editing ? `<button class="rmrecipe" data-rm="${r.slug}" aria-label="remove ${esc(r.title)}">✕</button>` : ''}</li>`).join('')}</ul>`
       : `<p class="empty muted">${keepers ? 'Nothing here yet. Cook something from “to try” and keep it!' : 'No recipes yet. Send me a reel!'}</p>`}
     ${keepers ? '' : `<section class="sendreels"><h2 class="label">send reels</h2>
       ${store.get('gh') ? `<form id="reels"><textarea id="links" rows="2" placeholder="paste Instagram links, as many as you like" aria-label="reel links"></textarea>
         <button class="btn primary">send</button></form><ul class="reelstatus" id="reelstatus"></ul>${shortcutHTML()}` : ghSetup}</section>`}
   </div>`);
+  $('#edit')?.addEventListener('click', () => home(tab, !editing));
+  $('.shelf')?.addEventListener('click', e => {
+    if (!editing) return;
+    e.preventDefault(); // while removing, a tap on a card doesn't open it
+    const slug = e.target.closest('[data-rm]')?.dataset.rm;
+    if (slug) removeRecipe(slug, () => home(tab, true));
+  });
   if (keepers) return;
   onGhSetup(() => home(tab));
   if (store.get('gh')) reelStatus();
@@ -135,6 +143,17 @@ function home(tab) {
       reelStatus();
     } catch (err) { alert(err.message); }
   });
+}
+
+// gone from the phone at once; the laptop deletes the files too, so it's gone everywhere
+async function removeRecipe(slug, after) {
+  const r = recipes.find(x => x.slug === slug);
+  if (!confirm(`Remove “${r.title}” from your book? This can't be undone.`)) return;
+  setMine(slug, { status: 'gone' });
+  recipes = recipes.filter(x => x.slug !== slug);
+  stamp('removed');
+  after();
+  if (store.get('gh')) gh(REPO, { title: `remove: ${slug}`, body: `Remove ${r.title} from the book.` }).catch(() => { });
 }
 
 // one-time setup of an iPhone Shortcut, so a reel goes from Instagram's share button straight to the laptop
@@ -269,19 +288,20 @@ function recipe(r) {
 
 // ---------- "cooked it": hearts + a note; 4 hearts or more puts it in keepers, fewer keeps it in "to try" ----------
 const KEEP_AT = 4;
+// one rating per recipe: rating again changes it (old phones may hold a list from before: the last one counts)
+const ratingOf = r => (mine(r.slug).cooked || []).at(-1);
 function cookedHTML(r) {
-  const log = mine(r.slug).cooked || [];
-  return `<form class="cooked" id="cooked"><h2 class="label">cooked it</h2>
-    <div class="rating" role="group" aria-label="how good was it">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-rate="${n}" aria-label="${n} of 5 hearts">${icon('heart')}</button>`).join('')}</div>
-    <textarea id="cnote" rows="2" placeholder="a note for next time (more garlic…)" aria-label="note for next time"></textarea>
-    <button class="btn primary">save</button>
-    <p class="muted hint">${KEEP_AT}+ hearts and it goes to keepers</p>
-    ${log.length ? `<ul class="cooklog">${log.slice().reverse().map(c => `<li><b>${new Date(c.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</b> <span class="hearts">${'♥'.repeat(c.rating)}</span>${c.note ? ` ${esc(c.note)}` : ''}</li>`).join('')}</ul>` : ''}
+  const c = ratingOf(r);
+  return `<form class="cooked" id="cooked"><h2 class="label">${c ? 'your rating' : 'cooked it'}</h2>
+    <div class="rating" role="group" aria-label="how good was it">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-rate="${n}" class="${c?.rating >= n ? 'on' : ''}" aria-label="${n} of 5 hearts">${icon('heart')}</button>`).join('')}</div>
+    <textarea id="cnote" rows="2" placeholder="a note for next time (more garlic…)" aria-label="note for next time">${esc(c?.note)}</textarea>
+    <button class="btn primary">${c ? 'update' : 'save'}</button>
+    <p class="muted hint">${c ? `rated ${new Date(c.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · ` : ''}${KEEP_AT}+ hearts and it goes to keepers</p>
   </form>`;
 }
 function onCooked(r, done) {
   const f = $('#cooked');
-  let n = 0;
+  let n = ratingOf(r)?.rating || 0;
   f.addEventListener('click', e => {
     const b = e.target.closest('[data-rate]');
     if (!b) return;
@@ -291,7 +311,7 @@ function onCooked(r, done) {
   f.addEventListener('submit', e => {
     e.preventDefault();
     if (!n) return alert('Tap the hearts first: how good was it?');
-    const cooked = [...(mine(r.slug).cooked || []), { date: new Date().toISOString().slice(0, 10), rating: n, note: $('#cnote').value.trim() }];
+    const cooked = [{ date: new Date().toISOString().slice(0, 10), rating: n, note: $('#cnote').value.trim() }];
     setMine(r.slug, { cooked, rating: n, status: n >= KEEP_AT ? 'keeper' : 'try' });
     stamp(n >= KEEP_AT ? 'kept ♥' : 'noted!');
     done();
@@ -727,7 +747,7 @@ function route() {
 
 addEventListener('hashchange', route);
 const slugs = await fetch('recipes/index.json').then(r => r.json());
-recipes = await Promise.all(slugs.map(s => fetch(`recipes/${s}.json`).then(r => r.json())));
+recipes = (await Promise.all(slugs.map(s => fetch(`recipes/${s}.json`).then(r => r.json())))).filter(r => statusOf(r) !== 'gone');
 kitchen = await fetch('kitchen.json').then(r => r.json()).catch(() => kitchen);
 // the old grocery list was worked out from recipes; carry what's on the phone over to the new list once
 const old = store.get('groceries');

@@ -57,9 +57,26 @@ def check(slug):
     return r["title"]
 
 
+def remove(n, slug):
+    """He removed a recipe in the app: delete its page and drawing and take it out of the index."""
+    slugs = index()
+    if not re.fullmatch(r"[a-z0-9-]+", slug) or slug not in slugs:
+        return finish(n, "remove", True, f"{slug} (already gone)")
+    (ROOT / "recipes/index.json").write_text(json.dumps([s for s in slugs if s != slug]), encoding="utf-8")
+    run(["git", "rm", "-q", "--ignore-unmatch", f"recipes/{slug}.json", f"art/{slug}.svg"])
+    run(["git", "add", "recipes/index.json"])
+    run(["git", "commit", "-m", f"Remove {slug} from the book\n\nRemoved in the app.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"])
+    push = run(["git", "push"])
+    if push.returncode:
+        log(f"#{n} push failed: {push.stderr}")
+    finish(n, "remove", True, slug)
+
+
 def handle(issue):
     n, title, body = issue["number"], issue["title"], issue["body"] or ""
     kind = title.split(":")[0]
+    if kind == "remove":
+        return remove(n, title[len("remove:"):].strip())
     if kind == "reel":
         m = re.search(r"https://(?:www\.)?instagram\.com/(?:reel|reels|p)/([\w-]+)", body + " " + title)
         if not m:
@@ -122,7 +139,7 @@ def main():
     LOCK.touch()
     try:
         issues = json.loads(gh("issue", "list", "--state", "open", "--author", OWNER, "--limit", "20", "--json", "number,title,body,author"))
-        todo = [i for i in issues if i["author"]["login"] == OWNER and re.match(r"(reel|recipe): ", i["title"])]
+        todo = [i for i in issues if i["author"]["login"] == OWNER and re.match(r"(reel|recipe|remove): ", i["title"])]
         if not todo:
             return
         run(["git", "pull", "--rebase", "--autostash"])
