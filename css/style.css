@@ -392,3 +392,8 @@ a.polaroid:active { rotate: 0deg; translate: 0 2px; }
 @media (prefers-reduced-motion: reduce) { .editing .polaroid { animation: none; } }
 #pushon { margin-top: 12px; }
 .backupline { margin: 10px 0 0; font-size: .95rem; }
+.ings li[data-alt] { cursor: pointer; }
+.althint { font-size: .95rem; margin: 2px 0 8px; }
+.alt { margin: 6px 0 10px; padding: 8px 10px; background: #fffaf0; border: 2px dashed color-mix(in srgb, var(--accent) 60%, #c9b8a6); border-radius: var(--sketchy); }
+.alt p { margin: 0 0 6px; white-space: pre-line; }
+.alt .chip { font: inherit; padding: 2px 10px; cursor: pointer; }

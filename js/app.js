@@ -205,8 +205,9 @@ function ingredientsHTML(r, p) {
     ${sec.name ? `<h2 class="label">${esc(sec.name)}</h2>` : ''}
     <ul class="ings">${sec.items.map(i => {
       const q = i.qty == null ? null : i.qty * f;
-      return `<li class="${i.swapped ? 'swapped' : ''}"><span class="q">${amount(q, i.unit)}</span> ${esc(plural(i.item, q, i.unit))}${weightOf(i, f)}${i.note ? ` <i>(${esc(i.note)})</i>` : ''}</li>`;
+      return `<li class="${i.swapped ? 'swapped' : ''}" data-alt="${esc(i.item)}" data-q="${q ?? ''}"><span class="q">${amount(q, i.unit)}</span> ${esc(plural(i.item, q, i.unit))}${weightOf(i, f)}${i.note ? ` <i>(${esc(i.note)})</i>` : ''}</li>`;
     }).join('')}</ul>`).join('')
+    + '<p class="muted althint">no such thing at home? tap it for alternatives</p>'
     + (asks.length ? `<aside class="sticky swaps"><span class="tape"></span><b>swaps?</b><ul>${asks.map(([id, w]) => `<li>${esc(w.ask)}
         <span class="yn"><button data-sw="${id}" data-v="1" class="${s[id] === true ? 'on' : ''}">yes</button><button data-sw="${id}" data-v="0" class="${s[id] === false ? 'on' : ''}">no</button></span></li>`).join('')}</ul></aside>` : '');
 }
@@ -290,6 +291,8 @@ function recipe(r) {
     if (r.macros) $('#mac').innerHTML = macrosHTML(r, p);
   });
   $('#ings').addEventListener('click', e => {
+    const li = e.target.closest('li[data-alt]');
+    if (li && !e.target.closest('.alt')) return showAlternatives(r, li);
     const b = e.target.closest('[data-sw]');
     if (!b) return;
     setSwap(r.slug, b.dataset.sw, b.dataset.v === '1');
@@ -589,6 +592,44 @@ async function callClaude(key, messages, book) {
   const j = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(res.status === 401 ? 'That API key was refused. Check it and paste it again.' : j.error?.message || `Claude said ${res.status}`);
   return j;
+}
+
+// ---------- tap an ingredient he doesn't have: Claude suggests what to use instead ----------
+const altCache = {};
+async function showAlternatives(r, li) {
+  const open = li.querySelector('.alt');
+  $$('.ings .alt').forEach(a => a.remove());
+  if (open) return; // a second tap closes it
+  const name = li.dataset.alt, q = li.dataset.q === '' ? null : +li.dataset.q;
+  const i = itemsOf(r).flatMap(sec => sec.items).find(x => x.item === name);
+  const box = document.createElement('div');
+  box.className = 'alt';
+  box.innerHTML = '<p class="muted">thinking…</p>';
+  li.append(box);
+  const id = `${r.slug}|${name}|${q}`;
+  try {
+    altCache[id] ??= await alternatives(r, i, q);
+    box.innerHTML = `<p>${esc(altCache[id])}</p><button class="chip" data-buy>+ groceries instead</button>`;
+  } catch (err) { box.innerHTML = `<p class="muted">${esc(err.message)}</p>`; }
+  box.querySelector('[data-buy]')?.addEventListener('click', () => { addToList([{ item: i.item, qty: q, unit: i.unit, aisle: i.aisle }]); stamp('on the list!'); });
+}
+async function alternatives(r, i, q) {
+  const key = store.get('key');
+  if (!key) throw new Error('Add your Claude key in the pantry tab first, then tap again.');
+  const have = Object.entries(cupboard()).filter(([, v]) => v).map(([n]) => n).join(', ');
+  const steps = w => r.steps.map(s => s.text).filter(t => t.toLowerCase().includes(w)).join(' ');
+  const uses = steps(i.item.toLowerCase()) || steps(i.item.split(' ').at(-1).toLowerCase()); // "icing sugar" before any "sugar"
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({
+      model: 'claude-haiku-5-5', max_tokens: 500, output_config: { effort: 'low' }, system: SYSTEM,
+      messages: [{ role: 'user', content: `<pantry>\nCupboard: ${have}\nFresh things he wrote down: ${store.get('pantry', '') || '(not written yet)'}\n</pantry>\n\nI'm making "${r.title}" and I don't have ${amount(q, i.unit)} ${i.item}${i.note ? ` (${i.note})` : ''}. It's used here: ${uses || 'see the recipe'}\nWhat can I use instead? Give 1-3 options, best first, one "- " line each with the adjusted amount and what changes in taste or texture. If I can make it myself with my kitchen, say how in the same line. No intro, no outro.` }],
+    }),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(res.status === 401 ? 'That API key was refused. Check it in the pantry tab.' : j.error?.message || `Claude said ${res.status}`);
+  return j.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim() || 'No idea for this one, sorry.';
 }
 
 // One chat turn, with tool calls in between. Returns the reply text.
