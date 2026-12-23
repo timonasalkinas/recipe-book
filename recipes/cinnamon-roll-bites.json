@@ -1,0 +1,202 @@
+{
+ "slug": "cinnamon-roll-bites",
+ "title": "gooey cinnamon roll bites",
+ "tagline": "nothing but the soft middle bit",
+ "status": "try",
+ "source": {
+  "type": "web",
+  "url": "https://www.tastesoflizzyt.com/cinnamon-roll-bites/",
+  "creator": "Tastes of Lizzy T"
+ },
+ "servings": 12,
+ "servingsLabel": "portions",
+ "minutes": 110,
+ "fridgeDays": 3,
+ "macros": {
+  "kcal": 395,
+  "protein": 4,
+  "fiber": 0.9,
+  "carbs": 48,
+  "fat": 22
+ },
+ "paper": "kraft",
+ "accent": "#b5652a",
+ "art": "art/cinnamon-roll-bites.svg",
+ "tags": [
+  "breakfast",
+  "sweet",
+  "baking"
+ ],
+ "ingredients": [
+  {
+   "name": "dough",
+   "items": [
+    {
+     "qty": 120,
+     "item": "milk",
+     "aisle": "dairy & eggs",
+     "unit": "ml",
+     "note": "warm, about 45 °C"
+    },
+    {
+     "qty": 5,
+     "item": "instant yeast",
+     "aisle": "baking",
+     "unit": "g",
+     "note": "1½ tsp"
+    },
+    {
+     "qty": 1,
+     "item": "egg",
+     "aisle": "dairy & eggs",
+     "unit": "pc",
+     "note": "room temperature"
+    },
+    {
+     "qty": 55,
+     "item": "butter",
+     "aisle": "dairy & eggs",
+     "unit": "g",
+     "note": "very soft"
+    },
+    {
+     "qty": 50,
+     "item": "sugar",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 0.5,
+     "item": "salt",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 290,
+     "item": "plain flour",
+     "aisle": "baking",
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "name": "cinnamon coating",
+   "items": [
+    {
+     "qty": 55,
+     "item": "butter",
+     "aisle": "dairy & eggs",
+     "unit": "g",
+     "note": "melted"
+    },
+    {
+     "qty": 100,
+     "item": "brown sugar",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 1.5,
+     "item": "cinnamon",
+     "aisle": "spices",
+     "unit": "tsp"
+    }
+   ]
+  },
+  {
+   "name": "gooey syrup",
+   "items": [
+    {
+     "qty": 115,
+     "item": "butter",
+     "aisle": "dairy & eggs",
+     "unit": "g",
+     "note": "melted"
+    },
+    {
+     "qty": 55,
+     "item": "brown sugar",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 2,
+     "item": "cinnamon",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 120,
+     "item": "heavy cream",
+     "aisle": "dairy & eggs",
+     "unit": "ml"
+    }
+   ]
+  },
+  {
+   "name": "glaze",
+   "items": [
+    {
+     "qty": 130,
+     "item": "icing sugar",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 60,
+     "item": "heavy cream",
+     "aisle": "dairy & eggs",
+     "unit": "ml"
+    },
+    {
+     "qty": 1,
+     "item": "vanilla extract",
+     "aisle": "baking",
+     "unit": "ml",
+     "note": "a few drops"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": "Stir the yeast into the warm milk, then mix in the egg, soft butter and sugar."
+  },
+  {
+   "text": "Add the salt and 260 g of the flour. Mix until it just comes together, then let it rest 5 minutes so the flour soaks up the liquid.",
+   "timer": 5
+  },
+  {
+   "text": "Knead for 5–7 minutes until smooth and stretchy. It should be a bit tacky; add the last 30 g flour only if it's really sticky.",
+   "timer": 7
+  },
+  {
+   "text": "Cover and leave somewhere warm until almost doubled.",
+   "timer": 30
+  },
+  {
+   "text": "Pull off about 64 pieces the size of a cherry and roll them into balls. Toss them in the melted butter, then shake them in a bag with the brown sugar and cinnamon."
+  },
+  {
+   "text": "Pile them into two greased 20 cm tins that fit the Foodi basket. Mix the syrup butter, sugar and cinnamon and pour it over. Let them puff up again.",
+   "timer": 20
+  },
+  {
+   "text": "Pour the cream over. For extra gooey ones, wait and add it halfway through baking."
+  },
+  {
+   "text": "Foodi Bake at 160 °C for about 23 minutes, until the middle ones are cooked through. If the top browns too fast, cover it with foil.",
+   "timer": 23,
+   "batch": 6
+  },
+  {
+   "text": "Whisk the icing sugar, cream and vanilla, and drizzle it over while they're warm."
+  }
+ ],
+ "tips": [
+  "The original bakes them all in one 25 cm skillet in the oven at 175 °C for 27–29 min.",
+  "No icing sugar? Blitz 130 g normal sugar in the Vitamix for 30 seconds.",
+  "Let the second tin wait in the fridge while the first one bakes, so it doesn't over-rise."
+ ],
+ "added": "2026-12-23T22:14:32Z"
+}

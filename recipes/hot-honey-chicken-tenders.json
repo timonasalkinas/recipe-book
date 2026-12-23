@@ -1,0 +1,265 @@
+{
+ "slug": "hot-honey-chicken-tenders",
+ "title": "hot honey chicken tenders",
+ "tagline": "crispy, sticky, sweet, and just a bit dangerous",
+ "status": "try",
+ "source": {
+  "type": "instagram",
+  "url": "https://www.instagram.com/reel/DeKHHiQiKPR/",
+  "creator": "@cozykitchenbysom"
+ },
+ "servings": 3,
+ "servingsLabel": "portions",
+ "minutes": 110,
+ "fridgeDays": 2,
+ "macros": {
+  "kcal": 760,
+  "protein": 47,
+  "fiber": 4.7,
+  "carbs": 84,
+  "fat": 26
+ },
+ "paper": "lined",
+ "accent": "#c8431f",
+ "art": "art/hot-honey-chicken-tenders.svg",
+ "tags": [
+  "dinner",
+  "chicken",
+  "air fryer",
+  "spicy"
+ ],
+ "ingredients": [
+  {
+   "name": "chicken & marinade",
+   "items": [
+    {
+     "qty": 500,
+     "item": "chicken breast",
+     "aisle": "meat & fish",
+     "unit": "g",
+     "note": "about 3, cut into strips"
+    },
+    {
+     "qty": 240,
+     "item": "buttermilk",
+     "aisle": "dairy & eggs",
+     "unit": "ml"
+    },
+    {
+     "qty": 45,
+     "item": "hot sauce",
+     "aisle": "pantry",
+     "unit": "ml",
+     "swap": {
+      "ask": "hot sauce 45 ml → your sriracha, 30 ml (it's thicker and hotter)?",
+      "qty": 30,
+      "unit": "ml",
+      "item": "sriracha"
+     }
+    },
+    {
+     "qty": 22,
+     "item": "soy sauce",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 1,
+     "item": "garlic powder",
+     "aisle": "spices",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "onion powder",
+     "aisle": "spices",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "paprika",
+     "aisle": "spices",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 0.5,
+     "item": "pepper",
+     "aisle": "spices",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 15,
+     "item": "lemon juice",
+     "aisle": "produce",
+     "unit": "ml",
+     "note": "about ½ lemon"
+    },
+    {
+     "qty": null,
+     "item": "salt",
+     "aisle": "spices",
+     "note": "a good pinch"
+    }
+   ]
+  },
+  {
+   "name": "crispy coating",
+   "items": [
+    {
+     "qty": 250,
+     "item": "plain flour",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 60,
+     "item": "cornflour",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 1,
+     "item": "baking soda",
+     "aisle": "baking",
+     "unit": "tsp"
+    },
+    {
+     "qty": 1,
+     "item": "garlic powder",
+     "aisle": "spices",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "onion powder",
+     "aisle": "spices",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "paprika",
+     "aisle": "spices",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 0.5,
+     "item": "pepper",
+     "aisle": "spices",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "salt",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 25,
+     "item": "olive oil",
+     "aisle": "pantry",
+     "unit": "ml",
+     "note": "for spraying or brushing"
+    }
+   ]
+  },
+  {
+   "name": "hot honey sauce",
+   "items": [
+    {
+     "qty": 3,
+     "item": "garlic clove",
+     "aisle": "produce",
+     "unit": "pc",
+     "note": "minced"
+    },
+    {
+     "qty": 90,
+     "item": "ketchup",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 45,
+     "item": "hot sauce",
+     "aisle": "pantry",
+     "unit": "ml",
+     "swap": {
+      "ask": "hot sauce in the glaze 45 ml → your sriracha, 30 ml?",
+      "qty": 30,
+      "unit": "ml",
+      "item": "sriracha"
+     }
+    },
+    {
+     "qty": 22,
+     "item": "soy sauce",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 45,
+     "item": "honey",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 15,
+     "item": "lemon juice",
+     "aisle": "produce",
+     "unit": "ml",
+     "note": "the other ½ lemon"
+    },
+    {
+     "qty": 0.5,
+     "item": "pepper",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 45,
+     "item": "butter",
+     "aisle": "dairy & eggs",
+     "unit": "g",
+     "note": "cold, in cubes"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": "Mix the buttermilk with the hot sauce, soy sauce, lemon juice and all the marinade spices. Add the chicken strips and leave in the fridge for at least 1 hour.",
+   "timer": 60
+  },
+  {
+   "text": "Mix the coating: flour, cornflour, baking soda and its spices. Drizzle in 2 spoons of the marinade and rub it through with your fingers. Those little lumps turn into crunchy bits."
+  },
+  {
+   "text": "Press each strip into the flour, dip it back in the marinade, then press it into the flour again, hard. Leave them 5 minutes so the coating sticks.",
+   "timer": 5
+  },
+  {
+   "text": "Lay the strips in the Foodi basket without touching. Spray or brush every floury spot with oil, or it stays white and dusty."
+  },
+  {
+   "text": "Air fry at 200 °C for about 14 minutes. Flip halfway and oil any dry patches. The thickest piece should be white and juicy inside (74 °C).",
+   "timer": 14,
+   "batch": 2
+  },
+  {
+   "text": "Meanwhile, simmer everything for the sauce except the butter for 2–3 minutes.",
+   "timer": 3
+  },
+  {
+   "text": "Take the sauce off the heat and stir in the cold butter until it's glossy."
+  },
+  {
+   "text": "Toss the hot chicken in the sauce and eat right away, while it still crunches."
+  }
+ ],
+ "tips": [
+  "The original deep-fries at 170–175 °C. That's crunchier: do it in a pan with 2 cm of oil when you feel like it.",
+  "No buttermilk? 225 ml milk + 1 tbsp lemon juice, left for 5 minutes.",
+  "Prepping ahead: keep the sauce apart and re-crisp the chicken 4 minutes at 190 °C."
+ ],
+ "added": "2026-12-23T22:14:32Z"
+}

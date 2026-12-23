@@ -1,0 +1,177 @@
+{
+ "slug": "cinnamon-apple-rings",
+ "title": "cinnamon sugar apple rings",
+ "tagline": "a pancake that hugged an apple",
+ "status": "try",
+ "source": {
+  "type": "instagram",
+  "url": "https://www.instagram.com/reel/DhAPcVqgJmD/",
+  "creator": "@plates__byanna"
+ },
+ "servings": 4,
+ "servingsLabel": "portions",
+ "minutes": 35,
+ "fridgeDays": 2,
+ "macros": {
+  "kcal": 725,
+  "protein": 16,
+  "fiber": 5.5,
+  "carbs": 109,
+  "fat": 26
+ },
+ "paper": "lined",
+ "accent": "#c4622d",
+ "art": "art/cinnamon-apple-rings.svg",
+ "tags": [
+  "breakfast",
+  "sweet",
+  "snack",
+  "quick"
+ ],
+ "ingredients": [
+  {
+   "name": "apple rings",
+   "items": [
+    {
+     "qty": 3,
+     "item": "apple",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 540,
+     "note": "cored, in 1 cm rings"
+    },
+    {
+     "qty": 250,
+     "item": "plain flour",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 20,
+     "item": "sugar",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 1.5,
+     "item": "baking powder",
+     "aisle": "baking",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 2,
+     "item": "egg",
+     "aisle": "dairy & eggs",
+     "unit": "pc"
+    },
+    {
+     "qty": 240,
+     "item": "milk",
+     "aisle": "dairy & eggs",
+     "unit": "ml"
+    },
+    {
+     "qty": 1,
+     "item": "vanilla extract",
+     "aisle": "baking",
+     "unit": "tsp"
+    },
+    {
+     "qty": 30,
+     "item": "butter",
+     "aisle": "dairy & eggs",
+     "unit": "g",
+     "note": "for frying"
+    }
+   ]
+  },
+  {
+   "name": "cinnamon sugar",
+   "items": [
+    {
+     "qty": 50,
+     "item": "sugar",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 2,
+     "item": "cinnamon",
+     "aisle": "spices",
+     "unit": "tsp"
+    }
+   ]
+  },
+  {
+   "name": "peanut butter caramel",
+   "items": [
+    {
+     "qty": 65,
+     "item": "peanut butter",
+     "aisle": "pantry",
+     "unit": "g"
+    },
+    {
+     "qty": 90,
+     "item": "rice syrup",
+     "aisle": "pantry",
+     "unit": "ml",
+     "swap": {
+      "ask": "rice syrup 90 ml → your honey, 70 ml (it's sweeter)?",
+      "qty": 70,
+      "unit": "ml",
+      "item": "honey"
+     }
+    },
+    {
+     "qty": 30,
+     "item": "coconut oil",
+     "aisle": "pantry",
+     "unit": "ml",
+     "note": "melted"
+    },
+    {
+     "qty": 0.5,
+     "item": "vanilla extract",
+     "aisle": "baking",
+     "unit": "tsp"
+    },
+    {
+     "qty": null,
+     "item": "salt",
+     "aisle": "spices",
+     "note": "a pinch"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": "Microwave the peanut butter, syrup and coconut oil in 20-second bursts, stirring in between, until runny. Stir in the vanilla and salt.",
+   "timer": 1
+  },
+  {
+   "text": "Mix the sugar and cinnamon on a flat plate."
+  },
+  {
+   "text": "Whisk the flour, sugar, baking powder, eggs, milk and vanilla into a smooth, thick batter."
+  },
+  {
+   "text": "Pat the apple rings dry with kitchen paper, so the batter sticks."
+  },
+  {
+   "text": "Melt a little butter in a pan on medium. Dip each ring in the batter, let the extra drip off, and fry about 3 minutes per side until golden. Do 4–5 at a time.",
+   "timer": 6,
+   "batch": 1
+  },
+  {
+   "text": "Roll them in the cinnamon sugar while they're hot, then drizzle or dip in the caramel. Eat straight away."
+  }
+ ],
+ "tips": [
+  "The reel makes twice as much caramel and melts it over simmering water; half is plenty for 4.",
+  "Keep the pan on medium: too hot and the outside browns before the batter cooks.",
+  "Skip air frying here. Wet batter just drips through the basket."
+ ],
+ "added": "2026-12-23T22:14:32Z"
+}

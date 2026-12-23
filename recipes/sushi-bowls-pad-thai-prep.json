@@ -1,0 +1,300 @@
+{
+ "slug": "sushi-bowls-pad-thai-prep",
+ "title": "sushi bowls + pad thai meal prep",
+ "tagline": "eight lunches in one go, about 50 minutes",
+ "status": "try",
+ "source": {
+  "type": "text",
+  "note": "my Cooking project"
+ },
+ "servings": 8,
+ "servingsLabel": "portions",
+ "minutes": 70,
+ "fridgeDays": 3,
+ "macros": {
+  "kcal": 685,
+  "protein": 39,
+  "fiber": 6.5,
+  "carbs": 81,
+  "fat": 23
+ },
+ "paper": "sketch",
+ "accent": "#3f8f6b",
+ "art": "art/sushi-bowls-pad-thai-prep.svg",
+ "tags": [
+  "lunch",
+  "meal prep",
+  "asian",
+  "high-protein"
+ ],
+ "ingredients": [
+  {
+   "name": "sushi rice",
+   "items": [
+    {
+     "qty": 300,
+     "item": "sushi rice",
+     "aisle": "pantry",
+     "unit": "g"
+    },
+    {
+     "qty": 360,
+     "item": "water",
+     "unit": "ml",
+     "shop": false
+    },
+    {
+     "qty": 2.5,
+     "item": "brown rice vinegar",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "honey",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "salt",
+     "aisle": "spices",
+     "unit": "tsp"
+    }
+   ]
+  },
+  {
+   "name": "pad thai",
+   "items": [
+    {
+     "qty": 300,
+     "item": "flat rice noodles",
+     "aisle": "pantry",
+     "unit": "g"
+    },
+    {
+     "qty": 500,
+     "item": "chicken breast",
+     "aisle": "meat & fish",
+     "unit": "g",
+     "note": "sliced thin"
+    },
+    {
+     "qty": 1,
+     "item": "garlic powder",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 2,
+     "item": "olive oil",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 3,
+     "item": "egg",
+     "aisle": "dairy & eggs",
+     "unit": "pc"
+    },
+    {
+     "qty": 200,
+     "item": "bean sprouts",
+     "aisle": "produce",
+     "unit": "g"
+    },
+    {
+     "qty": 4,
+     "item": "spring onion",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 60,
+     "note": "chopped"
+    },
+    {
+     "qty": 60,
+     "item": "roasted peanuts",
+     "aisle": "pantry",
+     "unit": "g",
+     "note": "crushed"
+    },
+    {
+     "qty": 2,
+     "item": "lime",
+     "aisle": "produce",
+     "unit": "pc",
+     "note": "in wedges"
+    }
+   ]
+  },
+  {
+   "name": "pad thai sauce",
+   "items": [
+    {
+     "qty": 4,
+     "item": "fish sauce",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 3,
+     "item": "honey",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 2.5,
+     "item": "brown rice vinegar",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "oyster sauce",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "hoisin sauce",
+     "aisle": "pantry",
+     "unit": "tsp"
+    },
+    {
+     "qty": 1,
+     "item": "sriracha",
+     "aisle": "pantry",
+     "unit": "tsp"
+    }
+   ]
+  },
+  {
+   "name": "sushi bowl toppings",
+   "items": [
+    {
+     "qty": 3,
+     "item": "tuna can",
+     "aisle": "pantry",
+     "unit": "pc",
+     "weight": 330,
+     "note": "about 110 g each, drained"
+    },
+    {
+     "qty": 3,
+     "item": "Kewpie mayo",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "sriracha",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 2,
+     "item": "soy sauce",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 1,
+     "item": "sesame oil",
+     "aisle": "pantry",
+     "unit": "tsp"
+    },
+    {
+     "qty": 1,
+     "item": "cucumber",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 300,
+     "note": "diced"
+    },
+    {
+     "qty": 2,
+     "item": "carrot",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 160,
+     "note": "grated"
+    },
+    {
+     "qty": 200,
+     "item": "frozen edamame",
+     "aisle": "frozen",
+     "unit": "g"
+    },
+    {
+     "qty": 2,
+     "item": "nori sheet",
+     "aisle": "pantry",
+     "unit": "pc",
+     "note": "in strips"
+    },
+    {
+     "qty": 2,
+     "item": "avocado",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 280,
+     "note": "add at lunch"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": "Rinse the sushi rice until the water is mostly clear. Bring it to a boil with the 360 ml water, then lid on, low heat, and don't peek.",
+   "timer": 15
+  },
+  {
+   "text": "Meanwhile, soak the noodles in hot tap water (not boiling) until they bend but still have some bite.",
+   "timer": 8
+  },
+  {
+   "text": "Whisk the pad thai sauce. In a mug, microwave the vinegar, honey and salt for the sushi rice for 20 seconds, until dissolved."
+  },
+  {
+   "text": "Drain the noodles and toss them with a drop of oil. Get everything chopped, sliced, grated and crushed before the pan goes on."
+  },
+  {
+   "text": "When the rice timer rings, turn off the heat but leave the lid on. It finishes in its own steam.",
+   "timer": 10
+  },
+  {
+   "text": "Fry the chicken with the garlic powder in the oil on high until cooked through.",
+   "timer": 5
+  },
+  {
+   "text": "Push it aside, scramble the eggs in the gap for a minute, then mix."
+  },
+  {
+   "text": "Add the noodles and sauce and toss until it's soaked up. Splash of water if it sticks. Off the heat, stir in half the sprouts and the spring onions.",
+   "timer": 3
+  },
+  {
+   "text": "Fold the vinegar mix into the rice with cutting motions, so you don't mash it. Spread it on a plate to cool."
+  },
+  {
+   "text": "Microwave the edamame with a splash of water, then drain. Mix the tuna with the mayo, sriracha, sesame oil and half the soy sauce.",
+   "timer": 3
+  },
+  {
+   "text": "Split the pad thai over 4 boxes. Keep the peanuts, lime and the rest of the sprouts apart for lunchtime."
+  },
+  {
+   "text": "Split the cooled rice over 4 boxes and top with tuna, cucumber, carrot and edamame. Keep the nori dry, and save the avocado and the rest of the soy for lunch."
+  },
+  {
+   "text": "Let all 8 boxes cool with the lids off, then into the fridge.",
+   "timer": 20
+  }
+ ],
+ "tips": [
+  "Eat the sushi bowls first. Pad thai lasts 3 to 4 days.",
+  "Reheating pad thai: 1 tbsp water on top, about 2 minutes in the microwave.",
+  "Sushi bowls: warm only the rice, 30–40 seconds, then add the toppings."
+ ],
+ "added": "2026-12-23T22:14:32Z"
+}

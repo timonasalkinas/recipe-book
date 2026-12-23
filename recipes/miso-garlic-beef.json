@@ -1,0 +1,165 @@
+{
+ "slug": "miso-garlic-beef",
+ "title": "melty miso garlic beef",
+ "tagline": "throw it in, walk away, come back to magic",
+ "status": "try",
+ "source": {
+  "type": "instagram",
+  "url": "https://www.instagram.com/reel/DgF817lJ7i2/",
+  "creator": "@bisongainz"
+ },
+ "servings": 6,
+ "servingsLabel": "portions",
+ "minutes": 100,
+ "fridgeDays": 4,
+ "macros": {
+  "kcal": 605,
+  "protein": 33,
+  "fiber": 1.7,
+  "carbs": 66,
+  "fat": 22
+ },
+ "paper": "sketch",
+ "accent": "#8a3d22",
+ "art": "art/miso-garlic-beef.svg",
+ "tags": [
+  "dinner",
+  "beef",
+  "meal prep",
+  "pressure cooker"
+ ],
+ "ingredients": [
+  {
+   "name": "beef",
+   "items": [
+    {
+     "qty": 900,
+     "item": "beef chuck",
+     "aisle": "meat & fish",
+     "unit": "g",
+     "note": "in 4 big chunks"
+    },
+    {
+     "qty": 60,
+     "item": "soy sauce",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 1,
+     "item": "white miso paste",
+     "aisle": "pantry",
+     "unit": "tbsp",
+     "swap": {
+      "ask": "miso 1 tbsp → your red miso, 2 tsp (it's saltier)?",
+      "qty": 2,
+      "unit": "tsp",
+      "item": "red miso paste"
+     }
+    },
+    {
+     "qty": 15,
+     "item": "honey",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 6,
+     "item": "garlic clove",
+     "aisle": "produce",
+     "unit": "pc",
+     "note": "minced"
+    },
+    {
+     "qty": 15,
+     "item": "fresh ginger",
+     "aisle": "produce",
+     "unit": "g",
+     "note": "grated"
+    },
+    {
+     "qty": 1,
+     "item": "chilli flakes",
+     "aisle": "spices",
+     "unit": "tsp",
+     "swap": {
+      "ask": "chilli flakes 1 tsp → your chilli crisp oil, 1 tsp?",
+      "qty": 1,
+      "unit": "tsp",
+      "item": "chilli crisp oil"
+     }
+    },
+    {
+     "qty": 240,
+     "item": "beef stock",
+     "aisle": "pantry",
+     "unit": "ml",
+     "swap": {
+      "ask": "beef stock 240 ml → 1 of your beef stock cubes in 240 ml hot water?",
+      "qty": 1,
+      "unit": "pc",
+      "item": "beef stock cube",
+      "note": "in 240 ml hot water"
+     }
+    }
+   ]
+  },
+  {
+   "name": "to serve",
+   "items": [
+    {
+     "qty": 450,
+     "item": "rice",
+     "aisle": "pantry",
+     "unit": "g"
+    },
+    {
+     "qty": 3,
+     "item": "spring onion",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 45,
+     "note": "sliced"
+    },
+    {
+     "qty": 10,
+     "item": "sesame seeds",
+     "aisle": "pantry",
+     "unit": "g"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": "Whisk the soy sauce, miso, honey, garlic, ginger, chilli and stock right in the Foodi pot, until the miso has dissolved."
+  },
+  {
+   "text": "Add the beef and turn it so every side is coated. The liquid should come about a third of the way up."
+  },
+  {
+   "text": "Pressure cook on HIGH for 60 minutes. It takes about 10 minutes to build pressure first.",
+   "timer": 60
+  },
+  {
+   "text": "Let the pressure drop by itself for 15 minutes, then release the rest. Letting it out all at once makes the meat tough.",
+   "timer": 15
+  },
+  {
+   "text": "Cook the rice while you wait.",
+   "timer": 15
+  },
+  {
+   "text": "Shred the beef with two forks and stir it through the juices. Too thin? Boil the sauce on Sear/Sauté for 5 minutes."
+  },
+  {
+   "text": "Serve over the rice with spring onion and sesame seeds."
+  }
+ ],
+ "tips": [
+  "The original slow-cooks on LOW for 6 hours. If your Foodi has Slow Cook, do that when you've got the day.",
+  "Making more? The cooking time stays the same, just keep the pot under ⅔ full.",
+  "Once it's cold, the fat sits on top and lifts right off."
+ ],
+ "added": "2026-12-23T22:14:32Z"
+}

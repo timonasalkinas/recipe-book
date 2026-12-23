@@ -1,0 +1,200 @@
+{
+ "slug": "honey-chipotle-quesadillas",
+ "title": "cheesy honey chipotle quesadillas",
+ "tagline": "ten of them, 65 g of protein each, sorted for days",
+ "status": "try",
+ "source": {
+  "type": "instagram",
+  "url": "https://www.instagram.com/reel/DhD-ekeoM2W/",
+  "creator": "@_aussiefitness"
+ },
+ "servings": 10,
+ "servingsLabel": "quesadillas",
+ "minutes": 75,
+ "fridgeDays": 3,
+ "macros": {
+  "kcal": 485,
+  "protein": 65,
+  "fiber": 10,
+  "carbs": 33,
+  "fat": 14
+ },
+ "paper": "grid",
+ "accent": "#d98a1f",
+ "art": "art/honey-chipotle-quesadillas.svg",
+ "tags": [
+  "lunch",
+  "meal prep",
+  "high-protein",
+  "chicken"
+ ],
+ "ingredients": [
+  {
+   "name": "chicken",
+   "items": [
+    {
+     "qty": 1800,
+     "item": "chicken breast",
+     "aisle": "meat & fish",
+     "unit": "g",
+     "note": "skinless"
+    },
+    {
+     "qty": 4,
+     "item": "chipotle seasoning",
+     "aisle": "spices",
+     "unit": "tbsp",
+     "note": "about 1½ packets",
+     "swap": {
+      "ask": "chipotle seasoning 4 tbsp → your Mexican seasoning, 4 tbsp (less smoky)?",
+      "qty": 4,
+      "unit": "tbsp",
+      "item": "Mexican seasoning"
+     }
+    },
+    {
+     "qty": 1,
+     "item": "olive oil",
+     "aisle": "pantry",
+     "unit": "tsp"
+    },
+    {
+     "qty": 40,
+     "item": "light grated cheddar",
+     "aisle": "dairy & eggs",
+     "unit": "g"
+    },
+    {
+     "qty": 15,
+     "item": "chives",
+     "aisle": "produce",
+     "unit": "g",
+     "note": "chopped"
+    }
+   ]
+  },
+  {
+   "name": "honey chipotle sauce",
+   "items": [
+    {
+     "qty": 400,
+     "item": "low-fat cottage cheese",
+     "aisle": "dairy & eggs",
+     "unit": "g"
+    },
+    {
+     "qty": 80,
+     "item": "light mayonnaise",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 100,
+     "item": "honey",
+     "aisle": "pantry",
+     "unit": "g"
+    },
+    {
+     "qty": 80,
+     "item": "buffalo sauce",
+     "aisle": "pantry",
+     "unit": "ml",
+     "swap": {
+      "ask": "buffalo sauce 80 ml → your sriracha, 50 ml (it's hotter)?",
+      "qty": 50,
+      "unit": "ml",
+      "item": "sriracha"
+     }
+    },
+    {
+     "qty": 2,
+     "item": "chipotle in adobo",
+     "aisle": "pantry",
+     "unit": "tsp",
+     "swap": {
+      "ask": "chipotle in adobo 2 tsp → your paprika, 2 tsp?",
+      "qty": 2,
+      "unit": "tsp",
+      "item": "paprika"
+     }
+    },
+    {
+     "qty": 2,
+     "item": "chipotle seasoning",
+     "aisle": "spices",
+     "unit": "tsp",
+     "swap": {
+      "ask": "chipotle seasoning in the sauce 2 tsp → your Mexican seasoning, 2 tsp?",
+      "qty": 2,
+      "unit": "tsp",
+      "item": "Mexican seasoning"
+     }
+    },
+    {
+     "qty": 2,
+     "item": "garlic clove",
+     "aisle": "produce",
+     "unit": "pc"
+    },
+    {
+     "qty": 0.5,
+     "item": "lime",
+     "aisle": "produce",
+     "unit": "pc",
+     "note": "juiced"
+    }
+   ]
+  },
+  {
+   "name": "to fold",
+   "items": [
+    {
+     "qty": 10,
+     "item": "low-carb tortilla",
+     "aisle": "pantry",
+     "unit": "pc"
+    },
+    {
+     "qty": 400,
+     "item": "light grated cheddar",
+     "aisle": "dairy & eggs",
+     "unit": "g",
+     "note": "40 g each"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": "Rub the chicken with the oil and chipotle seasoning."
+  },
+  {
+   "text": "Cook it in a lidded pan on medium for 8–10 minutes per side, until 74 °C inside.",
+   "timer": 20,
+   "batch": 5
+  },
+  {
+   "text": "Shred it with two forks while it's still warm."
+  },
+  {
+   "text": "Blend all the sauce ingredients in the Vitamix for about a minute, until there are no cottage cheese lumps left."
+  },
+  {
+   "text": "Mix the sauce, chives and 40 g cheese into the chicken."
+  },
+  {
+   "text": "Warm a tortilla for a few seconds so it doesn't crack. On one half: cheese, a scoop of chicken, more cheese. Fold it over."
+  },
+  {
+   "text": "Toast in a dry pan on medium, about 3 minutes per side, until crisp and melted. Two fit in one pan.",
+   "timer": 6,
+   "batch": 2
+  }
+ ],
+ "tips": [
+  "The macros are the creator's, with low-carb tortillas and light cheese. Normal tortillas add about 80 kcal each.",
+  "Wrapped one by one, they freeze for 3 months. Thaw in the fridge overnight.",
+  "Reheat: 2 minutes in the microwave, then 5–8 minutes at 190 °C in the Foodi to crisp up."
+ ],
+ "added": "2026-12-23T22:14:32Z"
+}

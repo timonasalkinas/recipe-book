@@ -1,0 +1,296 @@
+{
+ "slug": "garlic-naan-butter-chicken",
+ "title": "cheesy garlic naan with butter chicken",
+ "tagline": "tear, dip, repeat",
+ "status": "try",
+ "source": {
+  "type": "instagram",
+  "url": "https://www.instagram.com/reel/Dg1DuyFxiUo/",
+  "creator": "@malaikas_recipes"
+ },
+ "servings": 4,
+ "servingsLabel": "portions",
+ "minutes": 110,
+ "fridgeDays": 3,
+ "macros": {
+  "kcal": 1135,
+  "protein": 55,
+  "fiber": 5.9,
+  "carbs": 87,
+  "fat": 62
+ },
+ "paper": "kraft",
+ "accent": "#d9702b",
+ "art": "art/garlic-naan-butter-chicken.svg",
+ "tags": [
+  "dinner",
+  "indian",
+  "comfort",
+  "chicken"
+ ],
+ "ingredients": [
+  {
+   "name": "cheese naan",
+   "items": [
+    {
+     "qty": 375,
+     "item": "plain flour",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 120,
+     "item": "milk",
+     "aisle": "dairy & eggs",
+     "unit": "ml",
+     "note": "warm"
+    },
+    {
+     "qty": 120,
+     "item": "water",
+     "unit": "ml",
+     "note": "warm",
+     "shop": false
+    },
+    {
+     "qty": 7,
+     "item": "dry yeast",
+     "aisle": "baking",
+     "unit": "g",
+     "note": "1 sachet"
+    },
+    {
+     "qty": 1,
+     "item": "sugar",
+     "aisle": "baking",
+     "unit": "tsp"
+    },
+    {
+     "qty": 1,
+     "item": "salt",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 45,
+     "item": "olive oil",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 200,
+     "item": "grated mozzarella",
+     "aisle": "dairy & eggs",
+     "unit": "g"
+    },
+    {
+     "qty": 40,
+     "item": "butter",
+     "aisle": "dairy & eggs",
+     "unit": "g",
+     "note": "melted, for brushing"
+    },
+    {
+     "qty": 2,
+     "item": "garlic clove",
+     "aisle": "produce",
+     "unit": "pc",
+     "note": "grated into the butter"
+    },
+    {
+     "qty": null,
+     "item": "fresh parsley",
+     "aisle": "produce",
+     "note": "chopped"
+    }
+   ]
+  },
+  {
+   "name": "chicken",
+   "items": [
+    {
+     "qty": 5,
+     "item": "chicken thigh",
+     "aisle": "meat & fish",
+     "unit": "pc",
+     "weight": 600,
+     "note": "boneless, in bite-sized cubes"
+    },
+    {
+     "qty": 75,
+     "item": "plain yogurt",
+     "aisle": "dairy & eggs",
+     "unit": "g"
+    },
+    {
+     "qty": 1,
+     "item": "ginger-garlic paste",
+     "aisle": "pantry",
+     "unit": "tbsp",
+     "note": "or 2 cloves + 10 g ginger, grated"
+    },
+    {
+     "qty": 15,
+     "item": "lemon juice",
+     "aisle": "produce",
+     "unit": "ml",
+     "note": "about ½ lemon"
+    },
+    {
+     "qty": 2,
+     "item": "paprika",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 1,
+     "item": "cumin",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 1,
+     "item": "chilli powder",
+     "aisle": "spices",
+     "unit": "tsp",
+     "swap": {
+      "ask": "chilli powder 1 tsp → your cayenne, ½ tsp (it's hotter)?",
+      "qty": 0.5,
+      "unit": "tsp",
+      "item": "cayenne"
+     }
+    },
+    {
+     "qty": 1,
+     "item": "dried basil",
+     "aisle": "spices",
+     "unit": "tsp",
+     "swap": {
+      "ask": "dried basil 1 tsp → your oregano, ½ tsp?",
+      "qty": 0.5,
+      "unit": "tsp",
+      "item": "oregano"
+     }
+    },
+    {
+     "qty": 1,
+     "item": "salt",
+     "aisle": "spices",
+     "unit": "tsp"
+    }
+   ]
+  },
+  {
+   "name": "butter chicken gravy",
+   "items": [
+    {
+     "qty": 15,
+     "item": "olive oil",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 35,
+     "item": "butter",
+     "aisle": "dairy & eggs",
+     "unit": "g"
+    },
+    {
+     "qty": 1,
+     "item": "onion",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 150,
+     "note": "chopped"
+    },
+    {
+     "qty": 1,
+     "item": "ginger-garlic paste",
+     "aisle": "pantry",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 300,
+     "item": "tomato passata",
+     "aisle": "pantry",
+     "unit": "g"
+    },
+    {
+     "qty": 5,
+     "item": "cashew",
+     "aisle": "pantry",
+     "unit": "pc"
+    },
+    {
+     "qty": 1,
+     "item": "paprika",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 0.5,
+     "item": "cumin",
+     "aisle": "spices",
+     "unit": "tsp"
+    },
+    {
+     "qty": 120,
+     "item": "heavy cream",
+     "aisle": "dairy & eggs",
+     "unit": "ml"
+    },
+    {
+     "qty": null,
+     "item": "fresh coriander",
+     "aisle": "produce",
+     "note": "to finish"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": "Stir the yeast and sugar into the warm milk and water. Wait until it's foamy: that means the yeast is alive.",
+   "timer": 8
+  },
+  {
+   "text": "Add the flour, salt and olive oil and knead for 8–10 minutes until smooth. Cover and leave somewhere warm for 1 hour.",
+   "timer": 60
+  },
+  {
+   "text": "Mix the chicken with the yogurt, ginger-garlic paste, lemon and spices. Let it sit while the dough rises."
+  },
+  {
+   "text": "Sear the chicken in a very hot pan for about 8 minutes, until cooked through with dark edges. Take it out.",
+   "timer": 8
+  },
+  {
+   "text": "In the same pan, soften the onion in the oil and half the butter. Add the ginger-garlic paste for a minute, then the passata, cashews and spices, and simmer.",
+   "timer": 8
+  },
+  {
+   "text": "Blend the gravy in the Vitamix until silky. Take the little cap out of the lid and cover the hole with a towel, so the steam can get out."
+  },
+  {
+   "text": "Pour it back, add the chicken, cream and the rest of the butter, and simmer gently.",
+   "timer": 5
+  },
+  {
+   "text": "Divide the dough into 8 balls. Put cheese in the middle of each, pinch it shut, and roll it out gently."
+  },
+  {
+   "text": "Cook the naan in a dry, very hot pan, about 2 minutes per side, until puffed with brown spots.",
+   "timer": 4,
+   "batch": 1
+  },
+  {
+   "text": "Brush with garlic butter and parsley, scatter coriander over the curry, and dig in."
+  }
+ ],
+ "tips": [
+  "The reel gives no amounts for the chicken, cheese and gravy, so those are my estimates: taste as you go.",
+  "It says 2 tbsp yeast. One 7 g sachet is plenty for this much flour.",
+  "Spare naan freezes well; 3 minutes at 180 °C in the Foodi brings it back."
+ ],
+ "added": "2026-12-23T22:14:32Z"
+}

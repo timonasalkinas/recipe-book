@@ -1,0 +1,252 @@
+{
+ "slug": "chicken-katsu-curry",
+ "title": "chicken katsu curry",
+ "tagline": "crunchy chicken, silky curry, and yes, an apple",
+ "status": "try",
+ "source": {
+  "type": "instagram",
+  "url": "https://www.instagram.com/reel/Dg8xCJOxlK3/",
+  "creator": "@daves_fire_foods"
+ },
+ "servings": 4,
+ "servingsLabel": "portions",
+ "minutes": 65,
+ "fridgeDays": 3,
+ "macros": {
+  "kcal": 830,
+  "protein": 43,
+  "fiber": 6.2,
+  "carbs": 108,
+  "fat": 24
+ },
+ "paper": "grid",
+ "accent": "#c07a1e",
+ "art": "art/chicken-katsu-curry.svg",
+ "tags": [
+  "dinner",
+  "japanese",
+  "comfort",
+  "air fryer"
+ ],
+ "ingredients": [
+  {
+   "name": "chicken katsu",
+   "items": [
+    {
+     "qty": 2,
+     "item": "chicken breast",
+     "aisle": "meat & fish",
+     "unit": "pc",
+     "weight": 500,
+     "note": "sliced flat into 4 cutlets"
+    },
+    {
+     "qty": 60,
+     "item": "plain flour",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 2,
+     "item": "egg",
+     "aisle": "dairy & eggs",
+     "unit": "pc",
+     "note": "beaten"
+    },
+    {
+     "qty": 90,
+     "item": "panko breadcrumbs",
+     "aisle": "pantry",
+     "unit": "g"
+    },
+    {
+     "qty": 20,
+     "item": "olive oil",
+     "aisle": "pantry",
+     "unit": "ml",
+     "note": "to toss with the panko"
+    },
+    {
+     "qty": null,
+     "item": "salt",
+     "aisle": "spices"
+    },
+    {
+     "qty": null,
+     "item": "pepper",
+     "aisle": "spices"
+    }
+   ]
+  },
+  {
+   "name": "curry sauce",
+   "items": [
+    {
+     "qty": 45,
+     "item": "butter",
+     "aisle": "dairy & eggs",
+     "unit": "g"
+    },
+    {
+     "qty": 25,
+     "item": "plain flour",
+     "aisle": "baking",
+     "unit": "g"
+    },
+    {
+     "qty": 2,
+     "item": "curry powder",
+     "aisle": "spices",
+     "unit": "tbsp"
+    },
+    {
+     "qty": 10,
+     "item": "olive oil",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 2,
+     "item": "onion",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 300,
+     "note": "sliced"
+    },
+    {
+     "qty": 2,
+     "item": "carrot",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 160,
+     "note": "chopped"
+    },
+    {
+     "qty": 4,
+     "item": "garlic clove",
+     "aisle": "produce",
+     "unit": "pc",
+     "note": "minced"
+    },
+    {
+     "qty": 8,
+     "item": "fresh ginger",
+     "aisle": "produce",
+     "unit": "g",
+     "note": "grated"
+    },
+    {
+     "qty": 0.5,
+     "item": "apple",
+     "aisle": "produce",
+     "unit": "pc",
+     "weight": 90,
+     "note": "grated, Fuji if you can"
+    },
+    {
+     "qty": 650,
+     "item": "chicken stock",
+     "aisle": "pantry",
+     "unit": "ml",
+     "swap": {
+      "ask": "chicken stock 650 ml → your stock cubes, 1½, in 650 ml hot water?",
+      "qty": 1.5,
+      "unit": "pc",
+      "item": "chicken stock cube",
+      "note": "in 650 ml hot water"
+     }
+    },
+    {
+     "qty": 15,
+     "item": "Worcestershire sauce",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 15,
+     "item": "soy sauce",
+     "aisle": "pantry",
+     "unit": "ml"
+    },
+    {
+     "qty": 1,
+     "item": "tomato paste",
+     "aisle": "pantry",
+     "unit": "tbsp",
+     "swap": {
+      "ask": "tomato paste 1 tbsp → your ketchup, 1½ tbsp (then skip the honey)?",
+      "qty": 1.5,
+      "unit": "tbsp",
+      "item": "ketchup"
+     }
+    },
+    {
+     "qty": 1,
+     "item": "honey",
+     "aisle": "pantry",
+     "unit": "tsp",
+     "note": "optional"
+    }
+   ]
+  },
+  {
+   "name": "to serve",
+   "items": [
+    {
+     "qty": 300,
+     "item": "short-grain rice",
+     "aisle": "pantry",
+     "unit": "g"
+    },
+    {
+     "qty": 390,
+     "item": "water",
+     "unit": "ml",
+     "shop": false
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": "Rinse the rice until the water runs clear. Bring it to a boil with the water, then cook on low with the lid on. Leave it covered until you serve.",
+   "timer": 13
+  },
+  {
+   "text": "Soften the onions and carrots in the olive oil. Add the garlic, ginger and tomato paste for the last minute.",
+   "timer": 8
+  },
+  {
+   "text": "Add the stock, grated apple, Worcestershire and soy sauce. Simmer until the carrots are soft.",
+   "timer": 15
+  },
+  {
+   "text": "In a small pan, melt the butter, stir in the flour and cook until it's lightly golden. Add the curry powder for 30 seconds. This is the roux, it thickens the curry.",
+   "timer": 3
+  },
+  {
+   "text": "Whisk a few ladles of the hot liquid into the roux, then stir it all back into the curry. Simmer until thick.",
+   "timer": 5
+  },
+  {
+   "text": "Blend it in the Vitamix until smooth, with the lid's cap out and a towel over the hole. Taste, then add salt or honey."
+  },
+  {
+   "text": "Rub the panko with the 20 ml oil so it browns evenly. Season the chicken, then coat it: flour, egg, panko. Press it on well."
+  },
+  {
+   "text": "Air fry the cutlets at 200 °C for about 12 minutes, flipping halfway, until golden and 74 °C inside.",
+   "timer": 12,
+   "batch": 2
+  },
+  {
+   "text": "Rest them 2 minutes on a rack, slice, and serve over the rice with lots of curry."
+  }
+ ],
+ "tips": [
+  "The original shallow-fries the chicken in beef tallow at about 175 °C.",
+  "The curry freezes really well: make double.",
+  "Pack the katsu apart from the sauce, or it goes soggy."
+ ],
+ "added": "2026-12-23T22:14:32Z"
+}
