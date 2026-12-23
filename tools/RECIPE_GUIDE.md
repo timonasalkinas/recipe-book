@@ -40,10 +40,12 @@ Don't touch any other file, and don't run commands, commit or push: the worker c
 - `macros`: per portion, estimated from USDA values for the amounts in the recipe.
 - `timer` (minutes) only on steps where he waits for something.
 - Write the recipe in your own words. Never copy the caption, and always link the source.
+- `source.type`: `instagram`, `tiktok`, `youtube`, `web`, `text` or `photo`. The last two have no link: use `"note"` instead of `url` and `creator`.
+- When the source gives no amounts, estimate them and say so in a tip.
 - Steps: short, one action each, and explain anything a learner wouldn't know in half a line.
 
 ## Drawing (`art/<slug>.svg`)
 Read `art/miso-chicken-ramen.svg` and `art/cinnamon-rolls.svg` and draw in the same hand-drawn style: `viewBox="0 0 320 240"`, everything inside `<g filter="url(#sketch)">`. Use the classes `ink` (outlines that draw themselves in), `fill` (watercolor fills), `late` (details that appear last), `steam` (rising wisps) and `bob` (a gentle bob). Show the finished dish, warm colors, and keep it simple: no text.
 
 ## When you can't
-If there's no real recipe (no ingredients or steps in the caption, speech or frames), write nothing and end with `FAILED no recipe in this reel`.
+If there's no real recipe (no ingredients or steps in the caption, speech or frames), write nothing and end with `FAILED no recipe in it`.

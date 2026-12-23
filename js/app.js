@@ -113,7 +113,8 @@ function home(tab, editing = false) {
           <span class="script">${esc(r.title)}</span></a>${editing ? `<button class="rmrecipe" data-rm="${r.slug}" aria-label="remove ${esc(r.title)}">✕</button>` : ''}</li>`).join('')}</ul>`
       : `<p class="empty muted">${keepers ? 'Nothing here yet. Cook something from “to try” and keep it!' : 'No recipes yet. Send me a reel!'}</p>`}
     ${keepers ? '' : `<section class="sendreels"><h2 class="label">add to the book</h2>
-      ${store.get('gh') ? `<form id="reels"><textarea id="links" rows="3" placeholder="paste Instagram links, or a whole recipe from a Claude chat" aria-label="reel links or a recipe"></textarea>
+      ${store.get('gh') ? `<form id="reels"><textarea id="links" rows="3" placeholder="paste any link (Instagram, TikTok, YouTube, a website) or a whole recipe" aria-label="links or a recipe"></textarea>
+        <label class="btn photobtn">photos<span id="photocount"></span><input id="photos" type="file" accept="image/*" multiple></label>
         <button class="btn primary">send</button></form><ul class="reelstatus" id="reelstatus"></ul>${shortcutHTML()}${pushHTML()}<p class="muted backupline" id="backupline">${backupLine()}</p>` : ghSetup}</section>`}
   </div>`);
   $('#edit')?.addEventListener('click', () => home(tab, !editing));
@@ -133,28 +134,31 @@ function home(tab, editing = false) {
     await navigator.clipboard.writeText(b.dataset.copy);
     b.textContent = 'copied ✓';
   });
+  $('#photos')?.addEventListener('change', e => { $('#photocount').textContent = e.target.files.length ? ` (${e.target.files.length})` : ''; });
   $('#reels')?.addEventListener('submit', async e => {
     e.preventDefault();
-    const text = $('#links').value.trim();
-    const links = [...new Set(text.match(/https:\/\/(www\.)?instagram\.com\/(reel|reels|p)\/[\w-]+/g) || [])];
-    // more than a few words around the links: it's a recipe pasted from Claude (it may link its source reel)
-    if (text.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().length > 100) {
-      const title = text.split('\n').map(l => l.replace(/[#*_>`]/g, '').trim()).find(Boolean).slice(0, 80);
-      try {
-        await gh(REPO, { title: `recipe: ${title}`, body: `Pasted from a Claude chat (my Cooking project).\n\n${text}` });
-        $('#links').value = '';
-        stamp('recipe sent!');
-        reelStatus();
-      } catch (err) { alert(err.message); }
-      return;
-    }
-    if (!links.length) return alert('No Instagram links or recipe in there.');
+    const text = $('#links').value.trim(), photos = [...$('#photos').files], btn = $('#reels .primary');
+    const links = [...new Set(text.match(/https?:\/\/[^\s<>"']+/g) || [])];
+    const words = text.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+    if (!links.length && !photos.length && words.length < 60) return alert('Paste a link or a whole recipe, or add a photo of one.');
+    btn.disabled = true;
+    btn.textContent = 'sending…';
     try {
-      for (const url of links) await gh(REPO, { title: `reel: ${url}`, body: url });
-      $('#links').value = '';
-      stamp(`${links.length} sent!`);
+      if (photos.length) {
+        const paths = [];
+        for (const p of photos) paths.push(await sendPhoto(p));
+        await gh(REPO, { title: `recipe: ${photos.length} photo${photos.length > 1 ? 's' : ''}`, body: `${paths.join('\n')}\n\n${text}` });
+      } else if (words.length > 200 || !links.length) { // more than a few words around the links: it's a whole recipe (it may link its source)
+        const title = text.split('\n').map(l => l.replace(/[#*_>`]/g, '').trim()).find(Boolean).slice(0, 80);
+        await gh(REPO, { title: `recipe: ${title}`, body: text });
+      } else for (const url of links) await gh(REPO, { title: `reel: ${url}`.slice(0, 250), body: url });
+      $('#reels').reset();
+      $('#photocount').textContent = '';
+      stamp('sent!');
       reelStatus();
     } catch (err) { alert(err.message); }
+    btn.disabled = false;
+    btn.textContent = 'send';
   });
 }
 
@@ -172,7 +176,7 @@ async function removeRecipe(slug, after) {
 // one-time setup of an iPhone Shortcut, so a reel goes from Instagram's share button straight to the laptop
 function shortcutHTML() {
   const copy = (v, label) => `<button type="button" class="chip" data-copy="${esc(v)}">${label}</button>`;
-  return `<details class="shortcut"><summary>share straight from Instagram <span class="muted">(set up once)</span></summary><ol>
+  return `<details class="shortcut"><summary>share straight from any app <span class="muted">(set up once)</span></summary><ol>
     <li>Open the <b>Shortcuts</b> app, tap <b>+</b>, and name it <b>Add to recipe book</b>.</li>
     <li>Tap <b>ⓘ</b> (or the name ▾ → Details) and turn on <b>Show in Share Sheet</b>.</li>
     <li>Add the action <b>Get Contents of URL</b>. Tap “URL” and paste this: ${copy(REPO, 'copy the address')}</li>
@@ -180,7 +184,7 @@ function shortcutHTML() {
     <li><b>Headers:</b> add new header. Key <code>Authorization</code>, value: ${copy('Bearer ' + store.get('gh'), 'copy your key')}</li>
     <li><b>Request Body:</b> JSON. Add a Text field with key <code>title</code> and value <code>reel: </code> followed by the <b>Shortcut Input</b> variable (tap it in the bar above the keyboard). Add a second Text field: key <code>body</code>, value <b>Shortcut Input</b>.</li>
     <li>Add the action <b>Show Notification</b> and type <i>sent to the recipe book 🍳</i>. Tap <b>Done</b>.</li>
-  </ol><p>From then on, in Instagram: tap ➤ under a reel, then <b>Share to…</b> (or <b>⋯</b>), then <b>Add to recipe book</b>. It shows up below as “cooking…”.</p></details>`;
+  </ol><p>From then on, in Instagram: tap ➤ under a reel, then <b>Share to…</b> (or <b>⋯</b>), then <b>Add to recipe book</b>. In Safari, TikTok or YouTube: tap share, then <b>Add to recipe book</b>. It shows up below as “cooking…”.</p></details>`;
 }
 
 // what the laptop did with the last few things sent (issue titles: "reel: …" while waiting, "reel ✓ …" / "reel ✗ …" when done)
@@ -702,6 +706,22 @@ const ghData = (method, body) => fetch(`${DATA}/contents/backup.json`, {
 const b64 = str => { let bin = ''; for (const b of new TextEncoder().encode(str)) bin += String.fromCharCode(b); return btoa(bin); };
 const unb64 = str => new TextDecoder().decode(Uint8Array.from(atob(str.replace(/\s/g, '')), c => c.charCodeAt(0)));
 const snapshot = () => Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith('rb.') && !k.startsWith('rb.backup')).map(k => [k, localStorage.getItem(k)]));
+
+// a photo goes to the private repo (the recipe-book one is public), shrunk so it's quick to send but still readable
+async function sendPhoto(file) {
+  const img = await createImageBitmap(file).catch(() => { throw new Error(`Couldn't open ${file.name}.`); });
+  const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const path = `photos/${crypto.randomUUID()}.jpg`;
+  const r = await fetch(`${DATA}/contents/${path}`, {
+    method: 'PUT', body: JSON.stringify({ message: 'recipe photo', content: c.toDataURL('image/jpeg', 0.8).split(',')[1] }),
+    headers: { Authorization: `Bearer ${store.get('gh')}`, Accept: 'application/vnd.github+json' },
+  });
+  if (!r.ok) throw new Error(`Couldn't send the photo (GitHub said ${r.status}).`);
+  return path;
+}
+
 let backupTimer, backupSha, backupState = '';
 
 function backupLine() {
@@ -854,7 +874,7 @@ function pantry() {
     if (c) {
       if (!store.get('gh')) return alert('Paste your GitHub key below first.');
       const s = inbox[c];
-      gh(REPO, { title: `recipe: ${s.title}`, body: s.recipe })
+      gh(REPO, { title: `recipe: ${s.title}`, body: `From our pantry chat.\n\n${s.recipe}` })
         .then(() => { s.sent = true; store.set('inbox', inbox); stamp('sent!'); pantry(); })
         .catch(err => alert(err.message));
     }

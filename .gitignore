@@ -4,3 +4,4 @@ design-refs/
 .claude/skills/
 .claude/settings.local.json
 inbox/
+__pycache__/
