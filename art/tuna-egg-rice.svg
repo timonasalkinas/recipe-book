@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+<g filter="url(#sketch)">
+<path class="steam" d="M134,44 c-9,-8 9,-13 0,-20 c-8,-7 6,-11 0,-16" fill="none" stroke="#b5a593" stroke-width="3" stroke-linecap="round"/>
+<path class="steam" d="M176,44 c-9,-8 9,-13 0,-20 c-8,-7 6,-11 0,-16" fill="none" stroke="#b5a593" stroke-width="3" stroke-linecap="round"/>
+<g class="fill" transform="rotate(-12 268 196)"><rect x="244" y="172" width="48" height="48" rx="4" fill="#2c3a2c" stroke="#2f2622" stroke-width="2"/></g>
+<g class="fill" transform="rotate(8 282 172)"><rect x="258" y="148" width="48" height="48" rx="4" fill="#33452f" stroke="#2f2622" stroke-width="2"/></g>
+<circle class="fill" cx="150" cy="134" r="96" fill="#b9bcc0"/>
+<circle class="fill" cx="150" cy="134" r="82" fill="#e6c595"/>
+<circle class="ink" pathLength="1000" cx="150" cy="134" r="96" fill="none" stroke="#2f2622" stroke-width="3"/>
+<circle class="ink" pathLength="1000" cx="150" cy="134" r="82" fill="none" stroke="#2f2622" stroke-width="2"/>
+<path class="fill" d="M92,118 c8,-16 32,-18 40,-4 c8,14 -6,28 -22,26 c-14,-2 -24,-10 -18,-22z" fill="#b98274" stroke="#2f2622" stroke-width="2"/>
+<path class="fill" d="M160,160 c10,-12 34,-10 38,4 c4,14 -12,24 -26,20 c-12,-3 -18,-14 -12,-24z" fill="#b98274" stroke="#2f2622" stroke-width="2"/>
+<g class="bob"><ellipse cx="170" cy="104" rx="20" ry="15" fill="#fffaf0" stroke="#2f2622" stroke-width="2"/><circle cx="170" cy="105" r="8" fill="#f2b53a"/></g>
+<g class="bob"><ellipse cx="124" cy="164" rx="20" ry="15" fill="#fffaf0" stroke="#2f2622" stroke-width="2"/><circle cx="124" cy="165" r="8" fill="#f2b53a"/></g>
+<path class="late" d="M140,90 l10,-4 l4,8 l-9,5z" fill="#26301f"/>
+<path class="late" d="M200,128 l11,-3 l3,9 l-10,4z" fill="#26301f"/>
+<path class="late" d="M106,146 l9,-5 l5,8 l-9,4z" fill="#26301f"/>
+<path class="late" d="M148,196 l10,-2 l2,8 l-10,3z" fill="#26301f"/>
+<path class="late" d="M190,180 l8,-5 l5,7 l-8,5z" fill="#26301f"/>
+<circle class="late" cx="122" cy="96" r="4" fill="none" stroke="#7cc24f" stroke-width="2.5"/>
+<circle class="late" cx="196" cy="110" r="4" fill="none" stroke="#7cc24f" stroke-width="2.5"/>
+<circle class="late" cx="144" cy="136" r="4" fill="none" stroke="#7cc24f" stroke-width="2.5"/>
+<circle class="late" cx="178" cy="138" r="4" fill="none" stroke="#7cc24f" stroke-width="2.5"/>
+<circle class="late" cx="100" cy="166" r="4" fill="none" stroke="#7cc24f" stroke-width="2.5"/>
+<circle class="late" cx="150" cy="176" r="4" fill="none" stroke="#7cc24f" stroke-width="2.5"/>
+<circle class="late" cx="212" cy="154" r="4" fill="none" stroke="#7cc24f" stroke-width="2.5"/>
+<circle class="late" cx="132" cy="114" r="2.4" fill="#d2572b"/>
+<circle class="late" cx="186" cy="124" r="2.4" fill="#d2572b"/>
+<circle class="late" cx="156" cy="150" r="2.4" fill="#d2572b"/>
+<circle class="late" cx="112" cy="134" r="2.4" fill="#d2572b"/>
+<circle class="late" cx="204" cy="140" r="2.4" fill="#d2572b"/>
+<circle class="late" cx="140" cy="186" r="2.4" fill="#d2572b"/>
+<path class="ink" pathLength="1000" d="M214,40 L286,120" stroke="#b07a46" stroke-width="7" stroke-linecap="round"/>
+<ellipse class="fill" cx="208" cy="34" rx="14" ry="9" transform="rotate(48 208 34)" fill="#c99a63" stroke="#2f2622" stroke-width="2"/>
+</g></svg>

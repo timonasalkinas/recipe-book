@@ -165,8 +165,8 @@ function home(tab, editing = false) {
 // gone from the phone at once; the laptop deletes the files too, so it's gone everywhere
 async function removeRecipe(slug, after) {
   const r = recipes.find(x => x.slug === slug);
-  if (!confirm(`Remove “${r.title}” from your book? This can't be undone.`)) return;
-  setMine(slug, { status: 'gone' });
+  if (!confirm(`Remove “${r.title}” from your book? Your laptop deletes it too.`)) return;
+  setMine(slug, { status: 'gone', removed: new Date().toISOString() });
   recipes = recipes.filter(x => x.slug !== slug);
   stamp('removed');
   after();
@@ -900,7 +900,10 @@ function route() {
 
 addEventListener('hashchange', route);
 const slugs = await fetch('recipes/index.json').then(r => r.json());
-recipes = (await Promise.all(slugs.map(s => fetch(`recipes/${s}.json`).then(r => r.json())))).filter(r => statusOf(r) !== 'gone');
+recipes = await Promise.all(slugs.map(s => fetch(`recipes/${s}.json`).then(r => r.json())));
+// added again after he removed it: it's back
+for (const r of recipes) if (statusOf(r) === 'gone' && r.added > (mine(r.slug).removed || '')) setMine(r.slug, { status: ratingOf(r)?.rating >= KEEP_AT ? 'keeper' : 'try' });
+recipes = recipes.filter(r => statusOf(r) !== 'gone');
 kitchen = await fetch('kitchen.json').then(r => r.json()).catch(() => kitchen);
 // the old grocery list was worked out from recipes; carry what's on the phone over to the new list once
 const old = store.get('groceries');
