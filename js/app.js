@@ -2,6 +2,8 @@
 // drawings in art/*.svg. Anything you change on the phone (keepers, rating,
 // groceries) is kept in localStorage.
 
+import { makeSync, inTempo } from './sync.js';
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const app = $('#app');
@@ -10,7 +12,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem('rb.' + k)) ?? d; } catch { return d; } },
-  set: (k, v) => { localStorage.setItem('rb.' + k, JSON.stringify(v)); backupSoon(); },
+  set: (k, v) => { localStorage.setItem('rb.' + k, JSON.stringify(v)); backupSoon(); if (k === 'list') shareList.soon(); },
 };
 const mine = slug => store.get('state', {})[slug] || {};
 const setMine = (slug, patch) => { const all = store.get('state', {}); all[slug] = { ...all[slug], ...patch }; store.set('state', all); };
@@ -464,6 +466,18 @@ function addRecipe(r, p) {
   store.set('athome', [...home]);
 }
 
+// one list with Tempo: js/sync.js keeps groceries.json in the private repo the same as rb.list
+const shareList = makeSync({
+  file: 'groceries.json', slot: 'rb.backup.list', key: () => store.get('gh', null), every: 3000,
+  read: () => store.get('list', []),
+  write(list) {
+    localStorage.setItem('rb.list', JSON.stringify(list));
+    backupSoon();
+    if (location.hash === '#/groceries' && !$('#one')?.value) groceries();
+  },
+});
+setInterval(() => { if (!document.hidden && location.hash === '#/groceries') shareList.run(true); }, 20000);
+
 function groceries() {
   const list = store.get('list', []);
   const home = store.get('athome', []).filter(n => cupboard()[n]);
@@ -804,6 +818,7 @@ function pantry() {
     ${tabs('pantry')}
     <header class="cover"><h1 class="script">what can I cook?</h1></header>
     ${cupboardHTML()}
+    ${store.get('gh') ? '<div class="addg"><button class="btn" id="copygh">copy my key (for guitar and chess)</button></div>' : ''}
     ${key ? `
     <h2 class="label" style="--accent:#7aa35a">in my kitchen</h2>
     <textarea id="have" rows="3" placeholder="eggs, half an onion, rice, spinach…">${esc(store.get('pantry', ''))}</textarea>
@@ -832,6 +847,7 @@ function pantry() {
     pantry();
   });
   onGhSetup(pantry);
+  $('#copygh')?.addEventListener('click', e => navigator.clipboard.writeText(store.get('gh')).then(() => { e.target.textContent = 'copied ✓ paste it in the other app'; }));
   $('.cupboard').open = !!store.get('cupOpen');
   $('.cupboard').addEventListener('toggle', e => store.set('cupOpen', e.target.open));
   $('.cupboard').addEventListener('click', e => {
@@ -915,3 +931,4 @@ if (old) {
 route();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 checkBackup();
+shareList.run(true);
