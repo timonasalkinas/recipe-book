@@ -400,3 +400,35 @@ a.polaroid:active { rotate: 0deg; translate: 0 2px; }
 .alt { margin: 6px 0 10px; padding: 8px 10px; background: #fffaf0; border: 2px dashed color-mix(in srgb, var(--accent) 60%, #c9b8a6); border-radius: var(--sketchy); }
 .alt p { margin: 0 0 6px; white-space: pre-line; }
 .alt .chip { font: inherit; padding: 2px 10px; cursor: pointer; }
+
+/* ---------- laptop: the book fills the screen, a recipe lies open on two pages ---------- */
+@media (min-width: 800px) {
+  #app { max-width: none; padding: 16px 20px; }
+  #app:has(.recipe) { padding-bottom: 88px; }
+  .sheet { min-height: calc(100dvh - 32px); padding: 30px 44px 40px 78px; }
+  .tabs { max-width: 46rem; margin: 0 auto 18px; }
+  .tab { font-size: 1.45rem; padding: 9px 6px 7px; }
+  .cover h1 { font-size: 4.4rem; }
+  .shelf { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 34px 28px; }
+  .recipe .sheet { min-height: calc(100dvh - 190px); }
+  .recipe:not(.cook) .page { flex-basis: calc(50% - 8px); }
+  .recipe:not(.cook) .dots { display: none; }
+  .polaroid.big { width: min(100%, 28rem); margin-inline: auto !important; }
+  .cook .page > * { width: 100%; max-width: 52rem; margin-inline: auto; }
+  .cook .page > .btn { width: auto; }
+  .cook .ready { columns: 2; column-gap: 40px; }
+  .cook .ready li { break-inside: avoid; }
+  .cook .big { font-size: 2.5rem; }
+  .cook .polaroid.big { width: min(100%, 17rem); }
+  .cook .sheet { min-height: calc(100dvh - 150px); }
+  .receipt { margin: 18px 0 30px; padding: 26px 34px 34px; rotate: -.3deg; }
+  .aisles { columns: 3 18rem; column-gap: 44px; }
+  .aisles > ul, .aisles > h3 { break-inside: avoid; }
+  .aisles > h3 { break-after: avoid; }
+  .aisles > h3:first-child { margin-top: 0; }
+  .aisles > .ty { column-span: all; }
+  .pantry { display: grid; grid-template-columns: 1fr 1.3fr; gap: 0 48px; align-content: start; }
+  .pantry > * { grid-column: 2; min-width: 0; }
+  .pantry > :is(.tabs, .cover) { grid-column: 1 / -1; width: 100%; }
+  .pantry > .cupboard { grid-column: 1; grid-row: 3 / span 12; }
+}

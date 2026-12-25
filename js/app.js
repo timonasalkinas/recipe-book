@@ -494,10 +494,10 @@ function groceries() {
       <h1>GROCERY LIST</h1>
       <p class="date">${new Date().toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</p>
       <hr>
-      ${list.length ? AISLES.map(a => {
+      <div class="aisles">${list.length ? AISLES.map(a => {
         const here = list.filter(i => i.aisle === a);
         return here.length ? `<h3>${a}</h3><ul>${here.map(line).join('')}</ul>` : '';
-      }).join('') : '<p class="ty">NOTHING YET. ADD A RECIPE OR TYPE BELOW.</p>'}
+      }).join('') : '<p class="ty">NOTHING YET. ADD A RECIPE OR TYPE BELOW.</p>'}</div>
       <form id="addone" class="addone"><input id="one" placeholder="+ add something" aria-label="add something to the list" autocomplete="off"></form>
       <hr>
       <p class="ty">${list.length} ITEMS · <span id="left">${left}</span> TO GET</p>
@@ -848,7 +848,7 @@ function pantry() {
   });
   onGhSetup(pantry);
   $('#copygh')?.addEventListener('click', e => navigator.clipboard.writeText(store.get('gh')).then(() => { e.target.textContent = 'copied ✓ paste it in the other app'; }));
-  $('.cupboard').open = !!store.get('cupOpen');
+  $('.cupboard').open = store.get('cupOpen') ?? innerWidth >= 800; // a laptop has the room
   $('.cupboard').addEventListener('toggle', e => store.set('cupOpen', e.target.open));
   $('.cupboard').addEventListener('click', e => {
     const n = e.target.closest('[data-have]')?.dataset.have;
